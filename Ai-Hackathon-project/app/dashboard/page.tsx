@@ -166,6 +166,8 @@ export default function DashboardPage() {
     },
   ];
 
+  // The all category preserves the original dashboard order. Other categories compare
+  // case-insensitively against the displayed category names.
   const filteredDestinations =
     activeCategory === 'all'
       ? destinations
