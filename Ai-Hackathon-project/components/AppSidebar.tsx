@@ -112,6 +112,8 @@ export default function AppSidebar({
     const prefs = getStoredPreferences();
     const fb = getStoredFeedback();
 
+    // A customized reader name takes priority. The default Reader label leaves room for a
+    // non-judge account name.
     const resolvedName =
       prefs.readerName && prefs.readerName !== 'Reader'
         ? prefs.readerName
