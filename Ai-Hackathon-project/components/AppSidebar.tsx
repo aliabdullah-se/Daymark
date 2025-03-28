@@ -91,6 +91,8 @@ export default function AppSidebar({
   };
 
   const handleTopicClick = (topicId: string) => {
+    // An embedded feed can filter in place. Other pages carry the topic back to the home route
+    // in the query string.
     if (onSelectTopicFilter) {
       onSelectTopicFilter(topicId);
     } else {
