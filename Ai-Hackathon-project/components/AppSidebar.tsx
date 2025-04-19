@@ -75,6 +75,8 @@ export default function AppSidebar({
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
+    // Update the local field even on pages without a search handler. Pass the event value
+    // directly because the state update is queued.
     setSearchQuery(val);
     if (onSearch) {
       onSearch(val);
