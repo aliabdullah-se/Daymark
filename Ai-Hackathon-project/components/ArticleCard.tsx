@@ -41,6 +41,8 @@ export default function ArticleCard({
     day: 'numeric',
     year: 'numeric',
   });
+  // The date uses a fixed US format above. The time follows the reader's locale, including its
+  // hour cycle.
   const formattedTime = pubDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   const headlineFontClass =
