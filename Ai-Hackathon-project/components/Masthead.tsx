@@ -691,6 +691,8 @@ export default function Masthead({
             {/* Custom Intellectual Lenses without Hashtags as Search/Focus Links */}
             {preferences.customInterests.map((interest) => {
               const cleanInterest = interest.replace(/^#+/, '').trim();
+              // Compare without case so selecting a differently capitalized version of the
+              // active keyword clears the filter too.
               const isKeywordActive = activeKeyword?.toLowerCase() === cleanInterest.toLowerCase();
               return (
                 <button
