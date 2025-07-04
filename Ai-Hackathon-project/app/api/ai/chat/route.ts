@@ -162,6 +162,8 @@ Guidelines:
 
       if (matchedArticles.length > 1) {
         reply += `**Related Context from Today's Wire:**\n`;
+        // The first match already supplies the main answer. Include at most two more as
+        // related reading.
         matchedArticles.slice(1, 3).forEach((rel) => {
           reply += `- **${rel.title}** (*${rel.source?.name}*): ${rel.description.slice(0, 110)}...\n`;
         });
