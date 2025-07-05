@@ -135,6 +135,8 @@ Guidelines:
     });
 
     let reply = '';
+    // Check the original lowercase question for phrases such as "top stories" before choosing
+    // a reply format.
     const isSummarizeRequest =
       queryLower.includes('summar') ||
       queryLower.includes('brief') ||
