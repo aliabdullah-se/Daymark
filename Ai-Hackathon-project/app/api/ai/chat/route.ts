@@ -125,6 +125,8 @@ Guidelines:
 
       // Keep every story eligible when the question contains no usable search terms.
       if (keywords.length === 0) return true;
+      // Any keyword can match any indexed field. A source name alone can bring a story into
+      // the results.
       return keywords.some(
         (kw: string) =>
           titleLower.includes(kw) ||
