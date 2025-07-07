@@ -112,6 +112,8 @@ Guidelines:
     // 2. High-Accuracy Broadsheet Intelligence Agent Fallback
     // Automatically parses query intent, matches relevant stories, and synthesizes structured editorial response
     const queryLower = lastUserMessage.toLowerCase();
+    // Local search sees the full article list, including stories beyond the model's context
+    // limit.
     const matchedArticles = articles.filter((a) => {
       const titleLower = (a.title || '').toLowerCase();
       const descLower = (a.description || '').toLowerCase();
