@@ -92,6 +92,8 @@ Guidelines:
         if (geminiRes.ok) {
           const data = await geminiRes.json();
           const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          // A successful HTTP status alone does not supply a reply. Empty candidate text falls
+          // through to local matching.
           if (replyText) {
             return NextResponse.json({
               success: true,
