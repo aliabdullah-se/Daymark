@@ -70,6 +70,8 @@ Guidelines:
             role: 'model',
             parts: [{ text: `Understood. I am Gemini News Intelligence for DAYMARK, ready to brief ${readerName} on today's stories with full analytical rigor.` }],
           },
+          // Map the actual conversation after the introductory exchange so its order survives
+          // the role conversion.
           ...messages.map((m) => ({
             role: m.role === 'user' ? 'user' : 'model',
             parts: [{ text: m.content }],
