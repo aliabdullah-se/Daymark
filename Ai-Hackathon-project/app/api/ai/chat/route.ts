@@ -34,6 +34,8 @@ export async function POST(req: NextRequest) {
       )
       .join('\n\n');
 
+    // Missing reader preferences still allow chat. The default salutation and topic supply
+    // context for a first visit.
     const readerName = preferences?.readerName || 'Reader';
     const topics = (preferences?.selectedTopics || ['general']).join(', ');
     const lenses = (preferences?.customInterests || []).join(', ');
