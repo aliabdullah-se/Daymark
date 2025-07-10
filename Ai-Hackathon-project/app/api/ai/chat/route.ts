@@ -21,6 +21,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'No messages provided' }, { status: 400 });
     }
 
+    // Fallback matching uses the final turn. The caller needs to append the new question
+    // before sending history.
     const lastUserMessage = messages[messages.length - 1]?.content || '';
     const apiKey = (clientApiKey || process.env.GEMINI_API_KEY || '').trim();
 
