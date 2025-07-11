@@ -165,6 +165,8 @@ Provide an editorial explanation of why this story matters to them.`;
         source: art.source?.name || 'DAYMARK Dispatch',
       }));
 
+      // The first story supplies the fallback theme even if later stories cover other
+      // categories.
       const leadCategory = articles[0]?.category || 'global';
       const executiveSummary = `Today's morning wire is anchored in ${leadCategory} and technology policy, synthesizing ${articles.length} dispatches across BBC, NYT, and international bureaus.`;
 
