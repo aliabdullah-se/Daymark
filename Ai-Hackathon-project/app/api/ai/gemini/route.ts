@@ -159,6 +159,8 @@ Provide an editorial explanation of why this story matters to them.`;
       const fallbackTakeaways = articles.slice(0, 3).map((art, idx) => ({
         number: idx + 1,
         title: art.title,
+        // Descriptions of 131 through 135 characters stay intact. Only longer ones use the
+        // shorter excerpt.
         takeaway: art.description.length > 135 ? art.description.slice(0, 130).trim() + '...' : art.description,
         category: art.category,
         url: art.url,
