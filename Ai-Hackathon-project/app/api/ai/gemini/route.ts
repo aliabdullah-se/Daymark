@@ -113,6 +113,8 @@ Provide an editorial explanation of why this story matters to them.`;
                 const parsed = JSON.parse(jsonMatch[0]);
                 if (Array.isArray(parsed.takeaways) && parsed.takeaways.length > 0) {
                   const enrichedTakeaways = parsed.takeaways.map((t: any, idx: number) => {
+                    // Resolve missing fields by article position. Extra takeaways fall back to
+                    // the lead story.
                     const matchedArt = articles[idx] || articles[0];
                     return {
                       number: t.number || idx + 1,
