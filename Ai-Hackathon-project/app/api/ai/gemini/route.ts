@@ -111,6 +111,8 @@ Provide an editorial explanation of why this story matters to them.`;
               const jsonMatch = rawText.match(/\{[\s\S]*\}/);
               if (jsonMatch) {
                 const parsed = JSON.parse(jsonMatch[0]);
+                // An empty array would produce a blank edition. Only return generated
+                // takeaways when at least one exists.
                 if (Array.isArray(parsed.takeaways) && parsed.takeaways.length > 0) {
                   const enrichedTakeaways = parsed.takeaways.map((t: any, idx: number) => {
                     // Resolve missing fields by article position. Extra takeaways fall back to
