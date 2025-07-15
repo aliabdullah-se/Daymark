@@ -241,6 +241,8 @@ Rules:
         dbSaveSuggestedInterests(userId, generatedSuggestions);
       }
 
+      // Return the stored list after merging so earlier suggestions can appear alongside this
+      // batch.
       const allSuggestions = dbGetSuggestedInterests(userId);
 
       return NextResponse.json({
