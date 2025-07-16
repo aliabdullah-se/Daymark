@@ -669,6 +669,8 @@ export default function Masthead({
             {/* Core Desk Lenses as Interactive Links */}
             {preferences.selectedTopics.map((topicId) => {
               const meta = AVAILABLE_TOPICS.find((t) => t.id === topicId);
+              // Shorten only the visible label. Filtering still uses the full topic ID even
+              // for names containing an ampersand.
               const label = meta ? meta.label.split('&')[0].trim() : topicId;
               const isSelected = selectedTopicFilter === topicId;
               return (
