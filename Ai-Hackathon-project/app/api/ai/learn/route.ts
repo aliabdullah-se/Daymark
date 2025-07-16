@@ -221,6 +221,8 @@ Rules:
       // If Gemini wasn't available or errored, use deterministic editorial discovery graph
       if (generatedSuggestions.length === 0) {
         const pool = DOMAIN_DISCOVERY_GRAPH[category] || DOMAIN_DISCOVERY_GRAPH.technology;
+        // Compare topics case-insensitively so capitalization alone cannot make an existing
+        // interest look new.
         const available = pool.filter(
           (p) => !customInterests.some((ci: string) => ci.toLowerCase() === p.topic.toLowerCase())
         );
