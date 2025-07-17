@@ -201,6 +201,8 @@ Rules:
             const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
             if (text) {
               const parsed = JSON.parse(text);
+              // Only a list can feed the suggestion pipeline. A single JSON object leaves the
+              // local fallback eligible.
               if (Array.isArray(parsed)) {
                 generatedSuggestions = parsed.map((item, idx) => ({
                   id: `sug_${Date.now()}_${idx}`,
