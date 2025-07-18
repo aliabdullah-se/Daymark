@@ -149,6 +149,8 @@ export async function POST(req: NextRequest) {
       // Log to persistent database
       dbLogInteraction({
         userId,
+        // A generated ID identifies this event when the client cannot supply a stable article
+        // ID.
         articleId: articleId || `art_${Date.now()}`,
         articleTitle,
         category,
