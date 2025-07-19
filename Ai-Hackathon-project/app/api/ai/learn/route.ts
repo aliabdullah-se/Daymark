@@ -145,6 +145,8 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Real-time interaction learning
+    // Recording a reading event needs both an action and a title. Suggestion management
+    // returns before this path.
     if (action && articleTitle) {
       // Log to persistent database
       dbLogInteraction({
