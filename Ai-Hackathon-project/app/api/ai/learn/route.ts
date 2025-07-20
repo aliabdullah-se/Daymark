@@ -130,6 +130,7 @@ export async function POST(req: NextRequest) {
     // 2. Handle user dismissing a suggestion
     if (type === 'dismiss' && topic) {
       dbDismissSuggestedInterest(userId, topic);
+      // Read after dismissal so the response reflects the stored choice on the next render.
       const suggestions = dbGetSuggestedInterests(userId);
       return NextResponse.json({
         success: true,
