@@ -53,6 +53,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     // Accept a comma-separated list so an edition can fetch its counters together.
     const idsParam = searchParams.get('ids');
+    // Ignore empty ID segments, including the one produced by a trailing comma.
     const ids = idsParam ? idsParam.split(',').filter(Boolean) : [];
 
     const likesMap = await asyncDbGetArticleLikes(ids);
