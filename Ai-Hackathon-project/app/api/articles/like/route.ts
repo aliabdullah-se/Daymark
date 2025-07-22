@@ -24,6 +24,7 @@ export async function POST(req: NextRequest) {
     // If upvoted, log interaction
     if (result.isLiked) {
       dbLogInteraction({
+        // Likes without an email share the anonymous interaction identity.
         userId: userEmail || 'anonymous',
         articleId,
         articleTitle: articleTitle || 'Article',
