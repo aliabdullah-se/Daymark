@@ -19,6 +19,8 @@ export async function POST(req: NextRequest) {
     // Demo judge bypass check
     if (email === DEMO_JUDGE_USER.email.toLowerCase()) {
       const judgeUser = { ...DEMO_JUDGE_USER, isVerified: true };
+      // Save the demo profile before returning it so later account lookups can resolve the
+      // same address.
       await asyncDbSaveUser(judgeUser);
 
       const response = NextResponse.json({
