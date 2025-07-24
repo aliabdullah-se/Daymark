@@ -6,6 +6,8 @@ import { DEMO_JUDGE_USER } from '@/types/news';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    // Normalize email in the same way as registration. Password characters are kept exactly as
+    // supplied.
     const email = body?.email?.trim()?.toLowerCase();
     const password = body?.password || '';
 
