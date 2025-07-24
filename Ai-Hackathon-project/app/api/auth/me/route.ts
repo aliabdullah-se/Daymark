@@ -13,6 +13,8 @@ export async function GET(req: NextRequest) {
 
     try {
       const decoded = JSON.parse(Buffer.from(token, 'base64').toString('utf-8'));
+      // Use the decoded email to refresh profile details. The response falls back to the
+      // decoded fields if no record is found.
       const user = await asyncDbFindUserByEmail(decoded.email);
 
       return NextResponse.json({
