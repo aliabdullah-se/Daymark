@@ -44,6 +44,7 @@ export async function POST(req: NextRequest) {
       expiresAt,
       demoOtpCode: code,
       email,
+      // Simulated delivery can succeed locally while emailSent remains false.
       emailSent: emailResult.success && !emailResult.simulated,
     });
   } catch (error: any) {
