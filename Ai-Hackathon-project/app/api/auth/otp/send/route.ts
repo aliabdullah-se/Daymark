@@ -33,6 +33,8 @@ export async function POST(req: NextRequest) {
       await asyncDbSaveUser(user);
     }
 
+    // The account lookup or creation finishes before a code is issued for the normalized
+    // address.
     const { code, expiresAt } = await asyncDbGenerateOtp(email);
 
     // Send verification email
