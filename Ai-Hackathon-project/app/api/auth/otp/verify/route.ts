@@ -16,6 +16,7 @@ export async function POST(req: NextRequest) {
 
     const result = await asyncDbVerifyOtp(email, code);
 
+    // A success flag without a user cannot supply the profile fields needed by the response.
     if (!result.success || !result.user) {
       return NextResponse.json(
         { success: false, message: result.message },
