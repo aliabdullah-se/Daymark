@@ -5,6 +5,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const email = body?.email?.trim()?.toLowerCase();
+    // Treat the code as text so trimming pasted whitespace preserves any leading zeros.
     const code = body?.code?.trim();
 
     if (!email || !code) {
