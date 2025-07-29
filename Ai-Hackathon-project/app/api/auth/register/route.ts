@@ -40,6 +40,8 @@ export async function POST(req: NextRequest) {
 
     // Register / update new unverified user in database
     const newUser: UserAccount = {
+      // Repeating registration for an unverified address retains its original ID and creation
+      // time.
       id: existing ? existing.id : `usr_${Date.now()}`,
       name,
       email,
