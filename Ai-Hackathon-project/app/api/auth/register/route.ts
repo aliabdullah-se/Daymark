@@ -18,6 +18,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // The length check applies to supplied passwords. An empty value can proceed to the
+    // verification step.
     if (password && password.length < 4) {
       return NextResponse.json(
         { success: false, message: 'Password must be at least 4 characters long.' },
