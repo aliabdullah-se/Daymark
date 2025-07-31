@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
     const name = body?.name?.trim() || 'Subscriber';
     const email = body?.email?.trim()?.toLowerCase();
     const password = body?.password || '';
+    // Paper titles are normalized for display independently of the subscriber's name.
     const paperTitle = body?.paperTitle?.trim()?.toUpperCase() || 'DAYMARK';
 
     if (!email || !email.includes('@')) {
