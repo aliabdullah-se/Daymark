@@ -22,6 +22,8 @@ export async function GET(request: NextRequest) {
 
     // Hydrate articles with persistent likes counts from MongoDB
     const articleIds = rawArticles.map((a) => a.id);
+    // Fetch counts for the whole batch before mapping. Response order still follows the news
+    // feed.
     const likesMap = await asyncDbGetArticleLikes(articleIds);
 
     // Preserve a recorded count of zero and use the default only for missing counts.
