@@ -15,6 +15,8 @@ export async function GET(request: NextRequest) {
     // Leave topics undefined for both an absent parameter and an empty
     // query value. Splitting an empty string would produce one empty topic.
     if (topicsParam) {
+      // The type assertion only informs TypeScript. A nonempty topic list can still contain
+      // blank entries between commas.
       topics = topicsParam.split(',').map((t) => t.trim() as NewsTopic);
     }
 
