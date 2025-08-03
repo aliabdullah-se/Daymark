@@ -535,6 +535,8 @@ export function dbAcceptSuggestedInterest(userId: string, topic: string): boolea
   }
 
   const userPrefs = db.preferences[key] || { ...DEFAULT_PREFERENCES };
+  // The topic lookup above ignores case, while membership in customInterests uses exact
+  // spelling.
   if (!userPrefs.customInterests.includes(topic)) {
     userPrefs.customInterests.push(topic);
     db.preferences[key] = userPrefs;
