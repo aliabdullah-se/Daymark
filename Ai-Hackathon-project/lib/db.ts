@@ -521,6 +521,8 @@ export function dbSaveSuggestedInterests(userId: string, suggestions: SuggestedI
 export function dbGetSuggestedInterests(userId: string): SuggestedInterest[] {
   const db = readDb();
   const key = userId || 'default';
+  // An empty saved list is truthy. Only a missing list falls through to the shared
+  // suggestions.
   return db.suggestedInterests[key] || db.suggestedInterests[DEMO_JUDGE_USER.id] || [];
 }
 
