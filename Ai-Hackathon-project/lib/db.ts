@@ -509,6 +509,8 @@ export function dbSaveSuggestedInterests(userId: string, suggestions: SuggestedI
 
   const merged = [...suggestions];
   for (const ex of existing) {
+    // Compare previous topics against the growing list so a new suggestion wins a
+    // case-insensitive match.
     if (!merged.some((m) => m.topic.toLowerCase() === ex.topic.toLowerCase())) {
       merged.push(ex);
     }
