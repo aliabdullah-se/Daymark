@@ -490,6 +490,8 @@ export function dbLogInteraction(interaction: Omit<DbInteraction, 'id'>): DbInte
     id: `act_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
   };
   db.interactions.unshift(fullInteraction);
+  // This cap applies across readers. A busy account can displace older events belonging to
+  // other users.
   if (db.interactions.length > 500) {
     db.interactions = db.interactions.slice(0, 500);
   }
