@@ -412,6 +412,7 @@ export function dbSaveUser(user: UserAccount): UserAccount {
   const clean = user.email.trim().toLowerCase();
   const idx = db.users.findIndex((u) => u.email.toLowerCase() === clean || u.id === user.id);
   if (idx >= 0) {
+    // Preserve existing profile fields that the incoming user object omits.
     db.users[idx] = { ...db.users[idx], ...user };
   } else {
     db.users.push(user);
