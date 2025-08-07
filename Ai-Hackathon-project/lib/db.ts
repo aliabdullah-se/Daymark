@@ -385,6 +385,7 @@ export async function asyncDbGetArticleLikes(
   // Fill in any missing from local DB or base calculation
   const db = readDb();
   for (const id of articleIds) {
+    // A stored zero is a complete result. Only an absent count needs a second lookup.
     if (result[id] === undefined) {
       if (db.articleLikes && db.articleLikes[id]) {
         result[id] = db.articleLikes[id].likesCount;
