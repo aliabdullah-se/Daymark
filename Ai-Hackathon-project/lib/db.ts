@@ -351,6 +351,8 @@ export async function asyncDbLikeArticle(
   const hasLiked = current.users.includes(cleanEmail);
   const shouldLike = willLike !== undefined ? willLike : !hasLiked;
 
+  // Require a change in membership before changing the count so retrying a like cannot double
+  // it.
   if (shouldLike && !hasLiked) {
     current.users.push(cleanEmail);
     current.likesCount += 1;
