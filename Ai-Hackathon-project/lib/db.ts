@@ -327,6 +327,8 @@ export async function asyncDbLikeArticle(
       }
 
       const hasLiked = doc.likedUserEmails.includes(cleanEmail);
+      // Explicit false means remove the vote. Only an omitted preference toggles the current
+      // state.
       const shouldLike = willLike !== undefined ? willLike : !hasLiked;
 
       if (shouldLike && !hasLiked) {
