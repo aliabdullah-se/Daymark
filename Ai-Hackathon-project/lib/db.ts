@@ -318,6 +318,8 @@ export async function asyncDbLikeArticle(
     const mongo = await connectMongo();
     if (mongo) {
       let doc = await ArticleLikeModel.findOne({ articleId });
+      // First access starts with the article's baseline count and no recorded subscriber
+      // votes.
       if (!doc) {
         doc = await ArticleLikeModel.create({
           articleId,
