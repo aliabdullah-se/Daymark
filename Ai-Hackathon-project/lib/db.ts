@@ -252,6 +252,8 @@ export async function asyncDbVerifyOtp(
           return { success: false, message: 'Verification code has already been used. Please request a fresh one.' };
         }
 
+        // Compare expiration instants in milliseconds, independent of the timezone used in the
+        // stored string.
         if (new Date(entry.expiresAt).getTime() < Date.now()) {
           return { success: false, message: 'Verification code has expired. Please request a fresh one.' };
         }
