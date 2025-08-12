@@ -219,6 +219,7 @@ export async function asyncDbGenerateOtp(email: string): Promise<{ code: string;
 
   // Also sync local with identical code and expiry
   const db = readDb();
+  // Indexing by normalized email replaces the previous code for that address on resend.
   db.otps[clean] = {
     code,
     expiresAt,
