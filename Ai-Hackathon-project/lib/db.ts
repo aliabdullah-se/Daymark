@@ -162,6 +162,7 @@ export async function asyncDbFindUserByEmail(email: string): Promise<UserAccount
     console.warn('MongoDB find user failed, querying local fallback:', err);
   }
 
+  // A missing MongoDB record can still belong to a locally registered reader.
   return dbFindUserByEmail(clean);
 }
 
