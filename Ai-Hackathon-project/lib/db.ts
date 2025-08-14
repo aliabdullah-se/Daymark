@@ -129,6 +129,8 @@ export function getBaseLikesCount(articleId: string, title?: string): number {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = (hash << 5) - hash + str.charCodeAt(i);
+    // Coerce each accumulated value to a signed 32-bit integer before the next character
+    // contributes.
     hash |= 0;
   }
   return 14 + (Math.abs(hash) % 43); // Natural baseline between 14 and 56
