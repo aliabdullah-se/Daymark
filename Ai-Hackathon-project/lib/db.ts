@@ -108,6 +108,8 @@ export function readDb(): DaymarkDatabaseSchema {
     };
   } catch (err) {
     console.error('Error reading DB, returning initial schema:', err);
+    // A failed read returns the shared initial object. Nested arrays are still shared with
+    // later fallback reads.
     return INITIAL_DB;
   }
 }
