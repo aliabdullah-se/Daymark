@@ -83,6 +83,8 @@ function ensureDbExists(): void {
     if (!fs.existsSync(DB_DIR)) {
       fs.mkdirSync(DB_DIR, { recursive: true });
     }
+    // Only seed a missing file. An existing file with a read error is handled by readDb
+    // separately.
     if (!fs.existsSync(DB_FILE)) {
       fs.writeFileSync(DB_FILE, JSON.stringify(INITIAL_DB, null, 2), 'utf-8');
     }
