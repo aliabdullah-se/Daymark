@@ -117,6 +117,8 @@ export async function askGeminiNewsChat(
     return await res.json();
   } catch (err: any) {
     console.warn('Chat request failed:', err);
+    // The offline message is a displayable reply. Check isAiGenerated before attributing it to
+    // the model.
     return {
       success: true,
       reply: "I am having temporary difficulty reaching the intelligence server. Today's lead stories cover significant technology and world events. You can explore them directly in the edition columns above.",
