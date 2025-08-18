@@ -104,6 +104,8 @@ export async function askGeminiNewsChat(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         messages,
+        // Limit the article payload independently of conversation length so earlier messages
+        // still reach the chat route.
         articles: articles.slice(0, 15),
         preferences,
         apiKey,
