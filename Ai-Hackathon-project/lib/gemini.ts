@@ -48,6 +48,8 @@ export async function fetchGeminiTakeaways(
       success: true,
       isAiGenerated: true,
       model: 'daymark-intelligence-agent',
+      // Build the offline digest from the first three input articles, preserving their order
+      // and links.
       takeaways: articles.slice(0, 3).map((a, i) => ({
         number: i + 1,
         title: a.title,
