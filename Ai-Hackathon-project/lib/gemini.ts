@@ -36,6 +36,8 @@ export async function fetchGeminiTakeaways(
       }),
     });
 
+    // Fetch resolves on HTTP errors too. Route those responses through the same fallback as
+    // network failures.
     if (!res.ok) {
       throw new Error(`AI API status ${res.status}`);
     }
