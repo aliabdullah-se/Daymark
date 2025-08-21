@@ -3,6 +3,8 @@ import { Article, UserPreferences } from '@/types/news';
 const GEMINI_KEY_STORAGE = 'daymark_gemini_api_key';
 
 export function getGeminiApiKey(): string {
+  // Server rendering has no browser storage. An empty key lets the route use its own
+  // configured default.
   if (typeof window === 'undefined') return '';
   return localStorage.getItem(GEMINI_KEY_STORAGE) || '';
 }
