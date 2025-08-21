@@ -137,6 +137,8 @@ export default function Masthead({
         onToggleBookmarks();
       }
       onSelectTopicFilter('all');
+      // Resetting the feed filter can mount the target section. Look it up after the view has
+      // had a chance to render.
       setTimeout(() => {
         const el = document.getElementById('outside-your-bubble');
         if (el) {
