@@ -27,6 +27,7 @@ export async function connectMongo(): Promise<typeof mongoose | null> {
     return null;
   }
 
+  // Once connected, return the resolved instance without starting another server selection.
   if (cached.conn) {
     return cached.conn;
   }
