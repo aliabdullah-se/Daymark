@@ -12,6 +12,8 @@ declare global {
   var mongooseCache: MongooseCache | undefined;
 }
 
+// Store connection state outside this module so another evaluation can reuse the active
+// connection.
 let cached: MongooseCache = global.mongooseCache || { conn: null, promise: null };
 
 if (!global.mongooseCache) {
