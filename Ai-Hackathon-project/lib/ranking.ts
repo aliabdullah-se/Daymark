@@ -147,6 +147,8 @@ export function rankArticles(
         ...article,
         relevanceScore: total,
         rankingReason,
+        // Deduplicate labels only for display. This step cannot undo any points already
+        // awarded for repeated inputs.
         matchedKeywords: Array.from(new Set(matchedKeywords)),
         // Components are rounded independently. Their displayed sum can differ from the
         // bounded total computed above.
