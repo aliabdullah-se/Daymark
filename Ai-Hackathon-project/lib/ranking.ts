@@ -112,6 +112,8 @@ export function rankArticles(
       if (preferences.readingPace === 'quick') {
         paceScore = article.readTimeMinutes <= 3 ? 10 : article.readTimeMinutes <= 5 ? 6 : 2;
       } else if (preferences.readingPace === 'deep') {
+        // Deep reading gives full pace credit starting at five minutes and partial credit to
+        // shorter stories.
         paceScore = article.readTimeMinutes >= 5 ? 10 : 5;
       } else {
         // standard
