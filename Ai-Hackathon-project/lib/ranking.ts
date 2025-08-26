@@ -91,6 +91,7 @@ export function rankArticles(
 
       // 3. Recency Score (0 - 20)
       const pubDate = new Date(article.publishedAt);
+      // Treat future publication timestamps as age zero when a feed clock runs ahead.
       const hoursAgo = Math.max(0, (Date.now() - pubDate.getTime()) / (1000 * 60 * 60));
       // A story exactly three hours old still earns the highest freshness score. Each boundary
       // belongs to the younger band.
