@@ -79,6 +79,7 @@ export function rankArticles(
       // Keyword affinities from feedback
       for (const [kw, aff] of Object.entries(feedback.keywordAffinities)) {
         if (textToSearch.includes(kw.toLowerCase())) {
+          // Learned keywords contribute independently of the explicit interest list.
           keywordScore += aff * 3;
         }
       }
