@@ -68,6 +68,8 @@ export function rankArticles(
         } else {
           // Token matches
           const tokens = cleanInterest.split(/\s+/).filter((t) => t.length > 3);
+          // A token match counts once per interest even if several words from that interest
+          // occur.
           const hasTokenMatch = tokens.some((token) => textToSearch.includes(token));
           if (hasTokenMatch) {
             keywordScore += 8;
