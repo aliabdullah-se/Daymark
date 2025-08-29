@@ -58,6 +58,8 @@ export function rankArticles(
       // 2. Custom Interests Match (0 - 35)
       for (const interest of preferences.customInterests) {
         const cleanInterest = interest.trim().toLowerCase();
+        // Empty strings match every title, so ignore whitespace-only interests before
+        // searching.
         if (!cleanInterest) continue;
 
         // An exact phrase also contains its individual tokens. Evaluate the
