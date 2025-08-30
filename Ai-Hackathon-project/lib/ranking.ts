@@ -51,6 +51,8 @@ export function rankArticles(
       const affinity = feedback.topicAffinities[article.category] || 0;
       const topicAffinityScore = affinity * 2.5; // -12.5 to +12.5
       topicScore += topicAffinityScore;
+      // Negative affinity can affect the score silently. Only positive engagement adds a
+      // visible reason.
       if (affinity > 0) {
         reasons.push(`High engagement with ${article.category}`);
       }
