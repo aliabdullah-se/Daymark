@@ -44,6 +44,8 @@ export function rankArticles(
         topicScore += 20;
         reasons.push(`Selected topic (${article.category})`);
       } else {
+        // An unselected category still receives a base score and can rise through engagement
+        // or keyword matches.
         topicScore += 5; // general discovery
       }
 
