@@ -22,6 +22,8 @@ export function rankArticles(
 ): ScoredArticle[] {
   const scored = articles
     .filter((art) => {
+      // Skips normally remove stories before scoring. A low relevance score alone cannot bring
+      // them back.
       if (!includeSkipped && feedback.skippedArticleIds.includes(art.id)) {
         return false;
       }
