@@ -295,6 +295,8 @@ export async function fetchAllNews(selectedTopics?: NewsTopic[]): Promise<Articl
     if (res.status === 'fulfilled') {
       for (const article of res.value) {
         // Deduplicate
+        // Dropping the query groups tracking variants but also merges stories distinguished
+        // only by query parameters.
         const cleanUrl = article.url.split('?')[0].toLowerCase();
         if (!seenUrls.has(cleanUrl) && !seenUrls.has(article.title.toLowerCase())) {
           seenUrls.add(cleanUrl);
