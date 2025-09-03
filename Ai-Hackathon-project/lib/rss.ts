@@ -284,6 +284,7 @@ export async function fetchAllNews(selectedTopics?: NewsTopic[]): Promise<Articl
     : FEED_SOURCES;
 
   // Run in parallel with Promise.allSettled
+  // Wait for every source independently so a rejected request cannot discard successful feeds.
   const results = await Promise.allSettled(sourcesToFetch.map((src) => fetchFeedArticles(src)));
 
   const allArticles: Article[] = [];
