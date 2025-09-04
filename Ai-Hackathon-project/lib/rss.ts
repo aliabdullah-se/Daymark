@@ -257,6 +257,7 @@ export function parseRssFeed(
     const readTime = estimateReadTime(description);
 
     articles.push({
+      // Title edits change article identity even if the destination URL stays the same.
       id: generateSimpleId(link + title),
       title,
       description: description || 'No summary provided. Tap to read the full report.',
