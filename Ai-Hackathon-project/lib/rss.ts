@@ -243,6 +243,8 @@ export function parseRssFeed(
     } else if (item.link && item.link['@_href']) {
       link = item.link['@_href'];
     } else if (Array.isArray(item.link)) {
+      // Atom can advertise several links. Prefer the alternate page over a link back to the
+      // feed itself.
       const alt = item.link.find((l: any) => l['@_rel'] === 'alternate' || !l['@_rel']);
       link = alt ? alt['@_href'] : item.link[0]?.['@_href'] || '';
     }
