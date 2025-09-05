@@ -254,6 +254,8 @@ export function parseRssFeed(
     const publishedAt = item.pubDate || item.published || item.updated || new Date().toISOString();
     const imageUrl = extractImage(item);
     const author = item['dc:creator'] || item.author?.name || undefined;
+    // Estimate from the original summary before substituting placeholder copy for a missing
+    // description.
     const readTime = estimateReadTime(description);
 
     articles.push({
