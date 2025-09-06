@@ -224,6 +224,7 @@ export function parseRssFeed(
   }
 
   const articles: Article[] = [];
+  // An explicit domain takes precedence over publisher-name guesses for syndicated stories.
   const resolvedDomain =
     domain ||
     (sourceName.toLowerCase().includes('bbc')
