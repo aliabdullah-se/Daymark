@@ -217,6 +217,8 @@ export function parseRssFeed(
 
   // RSS items and Atom entries can both arrive as single objects or arrays.
   let rawItems: any[] = [];
+  // Feed parsers can return a single item as an object. Normalize both feed formats before
+  // iterating.
   if (parsed.rss && parsed.rss.channel && parsed.rss.channel.item) {
     rawItems = Array.isArray(parsed.rss.channel.item) ? parsed.rss.channel.item : [parsed.rss.channel.item];
   } else if (parsed.feed && parsed.feed.entry) {
