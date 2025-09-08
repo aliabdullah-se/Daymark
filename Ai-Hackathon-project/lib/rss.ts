@@ -199,6 +199,8 @@ export async function fetchFeedArticles(source: FeedSource): Promise<Article[]> 
 
     const xmlText = await res.text();
     const articles = parseRssFeed(xmlText, source.name, source.category, source.domain);
+    // Limit each source before merging feeds, so a prolific publisher contributes at most
+    // fifteen candidates.
     return articles.slice(0, 15); // Take top 15 from each feed
   } catch (error: any) {
     clearTimeout(timeoutId);
