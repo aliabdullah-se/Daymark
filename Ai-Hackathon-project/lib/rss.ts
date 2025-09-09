@@ -190,6 +190,8 @@ export async function fetchFeedArticles(source: FeedSource): Promise<Article[]> 
       next: { revalidate: 300 }, // Cache server-side for 5 minutes
     });
 
+    // The timer covers waiting for the response. Reading the body and parsing XML happen after
+    // cancellation is cleared.
     clearTimeout(timeoutId);
 
     if (!res.ok) {
