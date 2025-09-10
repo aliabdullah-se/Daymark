@@ -238,6 +238,7 @@ export function getLearningSignals(): LearningSignal[] {
   if (typeof window === 'undefined') return SEED_SIGNALS;
   try {
     const raw = localStorage.getItem(SIGNALS_KEY);
+    // Only initialize absent learning data. An explicitly stored empty array remains empty.
     if (!raw) {
       localStorage.setItem(SIGNALS_KEY, JSON.stringify(SEED_SIGNALS));
       return SEED_SIGNALS;
