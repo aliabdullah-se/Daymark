@@ -393,6 +393,8 @@ export function getStoredEditions(): SavedEdition[] {
       return SEED_EDITIONS;
     }
     const parsed = JSON.parse(raw);
+    // An empty archive is seeded again on read, including after deleting the last saved
+    // edition.
     if (!Array.isArray(parsed) || parsed.length === 0) {
       localStorage.setItem(EDITIONS_KEY, JSON.stringify(SEED_EDITIONS));
       return SEED_EDITIONS;
