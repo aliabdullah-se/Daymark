@@ -182,6 +182,7 @@ export function getStoredFeedback(): UserFeedback {
   try {
     const raw = localStorage.getItem(FEEDBACK_KEY) || localStorage.getItem(LEGACY_FEEDBACK_KEY);
     if (!raw) return INITIAL_FEEDBACK;
+    // Merge defaults first so feedback saved before a field was introduced can still be read.
     return { ...INITIAL_FEEDBACK, ...JSON.parse(raw) };
   } catch (e) {
     console.error('Failed to load feedback from storage:', e);
