@@ -135,6 +135,7 @@ export function setCurrentUser(user: UserAccount | null): void {
 }
 
 export function logoutUser(): void {
+  // Clearing the current account leaves stored profiles available for a later sign-in.
   setCurrentUser(null);
   if (typeof document !== 'undefined') {
     document.cookie = 'daymark_token=; path=/; max-age=0; SameSite=Lax';
