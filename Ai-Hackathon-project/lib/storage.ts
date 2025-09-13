@@ -104,6 +104,8 @@ export function getCurrentUser(): UserAccount | null {
     const raw = localStorage.getItem(CURRENT_USER_KEY);
     if (!raw) return null;
     const user: UserAccount = JSON.parse(raw);
+    // The active profile has a separate storage key. Updating the user list alone would leave
+    // this title unchanged.
     if (
       user &&
       user.paperTitle &&
