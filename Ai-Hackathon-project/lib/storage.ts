@@ -86,6 +86,7 @@ export function saveStoredUser(user: UserAccount): void {
   if (typeof window === 'undefined') return;
   try {
     const users = getStoredUsers();
+    // Use the stable ID for edits so a changed email can still replace the original record.
     const existingIndex = users.findIndex((u) => u.id === user.id || u.email.toLowerCase() === user.email.toLowerCase());
     if (existingIndex >= 0) {
       users[existingIndex] = user;
