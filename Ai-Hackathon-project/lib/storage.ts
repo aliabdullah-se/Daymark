@@ -66,6 +66,8 @@ export function getStoredUsers(): UserAccount[] {
         mutated = true;
       }
     });
+    // Match the demo account by email so a capitalization difference cannot create another
+    // profile.
     if (!parsed.some((u) => u.email.toLowerCase() === DEMO_JUDGE_USER.email.toLowerCase())) {
       parsed.push(DEMO_JUDGE_USER);
       mutated = true;
