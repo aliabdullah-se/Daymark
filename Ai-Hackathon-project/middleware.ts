@@ -29,6 +29,8 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/archive');
 
   if (isProtectedRoute && !token && !isOtpVerified && !isDemo) {
+    // Cloning retains existing query parameters while the destination path changes to the
+    // login page.
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
     // Only deeper pages need an explicit return path. The home page
