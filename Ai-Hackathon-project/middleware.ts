@@ -15,6 +15,8 @@ export function middleware(request: NextRequest) {
 
   const token = request.cookies.get('daymark_token')?.value;
   const isOtpVerified = request.cookies.get('daymark_otp_verified')?.value === 'true';
+  // The demo parameter accepts three exact strings. Other nonempty values do not select demo
+  // mode.
   const isDemo =
     request.nextUrl.searchParams.get('demo') === 'judge' ||
     request.nextUrl.searchParams.get('demo') === 'true' ||
