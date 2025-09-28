@@ -112,6 +112,8 @@ export default function Masthead({
       ? 'font-headline-classic'
       : 'font-headline-serif';
 
+  // A page can supply its own settings dialog. Without that override, use the shared settings
+  // action.
   const handleOpenSettings = onOpenSettings || openSettings;
 
   // Normal desk navigation resumes the full edition when Bookmarks is active.
