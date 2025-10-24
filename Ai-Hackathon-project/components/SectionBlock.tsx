@@ -44,6 +44,8 @@ export default function SectionBlock({
 
   if (articles.length === 0) return null;
 
+  // All layouts start with one column. The preference limits how many columns can appear as
+  // more width becomes available.
   const gridClass =
     settings.articleLayout === 'single'
       ? 'grid grid-cols-1 gap-6'
