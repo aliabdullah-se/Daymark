@@ -42,6 +42,8 @@ export default function SectionBlock({
 }: SectionBlockProps) {
   const { settings } = useSettings();
 
+  // Skip the entire section when filtering removes every story so an orphan heading cannot
+  // appear in the printed edition.
   if (articles.length === 0) return null;
 
   // All layouts start with one column. The preference limits how many columns can appear as
