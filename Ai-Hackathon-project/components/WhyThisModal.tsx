@@ -36,6 +36,8 @@ export default function WhyThisModal({ article, onClose, preferences }: WhyThisM
 
   if (!article) return null;
 
+  // Without a saved breakdown these components are display defaults. Their sum need not equal
+  // the article's stored relevance score.
   const breakdown = article.scoreBreakdown || {
     topicScore: 20,
     keywordScore: 16,
