@@ -54,6 +54,8 @@ export default function ArchivePage() {
 
   const handlePrintEdition = (e: React.MouseEvent, edition?: SavedEdition) => {
     e.stopPropagation();
+    // A row action supplies its edition directly. The preview action falls back to the current
+    // selection.
     const ed = edition || selectedEdition;
     if (ed) {
       setSelectedEdition(ed);
