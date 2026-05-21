@@ -46,6 +46,8 @@ export default function ArchivePage() {
     if (confirm('Remove this edition from your historical archive?')) {
       deleteStoredEdition(id);
       setEditions((prev) => prev.filter((item) => item.id !== id));
+      // Deleting a different row leaves the current preview open. Clear it only when its own
+      // snapshot was removed.
       if (selectedEdition?.id === id) {
         setSelectedEdition(null);
       }
