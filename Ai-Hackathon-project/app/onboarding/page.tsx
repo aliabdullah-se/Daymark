@@ -78,6 +78,8 @@ export default function OnboardingPage() {
 
   const addCustomInterest = (interest: string) => {
     const trimmed = interest.trim();
+    // Compare normalized spellings for duplicates but retain the reader's original
+    // capitalization in the list.
     if (trimmed && !customInterests.some((i) => i.toLowerCase() === trimmed.toLowerCase())) {
       setCustomInterests([...customInterests, trimmed]);
       setInterestInput('');
