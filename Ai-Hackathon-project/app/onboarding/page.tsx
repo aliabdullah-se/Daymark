@@ -68,6 +68,8 @@ export default function OnboardingPage() {
 
   const toggleTopic = (topic: NewsTopic) => {
     if (selectedTopics.includes(topic)) {
+      // Keep the last selected desk when it is clicked again so the reader always starts with
+      // a topic.
       if (selectedTopics.length > 1) {
         setSelectedTopics(selectedTopics.filter((t) => t !== topic));
       }
