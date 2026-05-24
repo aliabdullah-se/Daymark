@@ -474,6 +474,8 @@ export default function DaymarkBroadsheetPage() {
         } catch (err) {
           console.error('Print execution failed:', err);
         } finally {
+          // Reset both the tab title and the temporary magazine selection even if the browser
+          // rejects the print request.
           setTimeout(() => {
             document.title = originalTitle;
             setSelectedPrintMagazine(null);
