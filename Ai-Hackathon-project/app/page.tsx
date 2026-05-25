@@ -459,6 +459,8 @@ export default function DaymarkBroadsheetPage() {
     (specificTarget?: { id: string; title: string; sectionCode?: string; articles: (ScoredArticle | Article)[] } | null) => {
       if (typeof window === 'undefined') return;
 
+      // An explicit null selects the whole edition. Only undefined asks to reuse the current
+      // magazine selection.
       const target = specificTarget !== undefined ? specificTarget : selectedPrintMagazine;
       setSelectedPrintMagazine(target);
       setIsPrintModalOpen(false);
