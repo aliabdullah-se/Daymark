@@ -271,7 +271,8 @@ export default function DaymarkBroadsheetPage() {
 
   // Ranking calculation
   const rankedArticles: ScoredArticle[] = useMemo(() => {
-    // If viewing an archived edition snapshot
+    // Use the saved article pool when browsing an edition. A refresh of the live wire should
+    // not replace its stories.
     const sourceList = activeEdition ? activeEdition.articles : rawArticles;
     const ranked = rankArticles(sourceList, preferences, feedback, false);
 
