@@ -233,6 +233,8 @@ export default function DaymarkBroadsheetPage() {
   const fetchNews = useCallback(async (topicsToFetch?: NewsTopic[]) => {
     try {
       setError(null);
+      // An empty selection uses the same endpoint as an omitted selection, avoiding an empty
+      // topic in the query.
       const url =
         topicsToFetch && topicsToFetch.length > 0
           ? `/api/news?topics=${topicsToFetch.join(',')}`
