@@ -63,6 +63,8 @@ export default function VerifyOtpPage() {
       newDigits[i] = pasted[i];
     }
     setOtpDigits(newDigits);
+    // A short paste leaves focus on the first unfilled position. A complete code stays on the
+    // sixth box.
     const focusIndex = Math.min(pasted.length, 5);
     inputRefs.current[focusIndex]?.focus();
   };
