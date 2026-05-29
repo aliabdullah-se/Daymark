@@ -47,6 +47,8 @@ export default function VerifyOtpPage() {
   };
 
   const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    // Let the input clear its own digit first. A second Backspace on the empty box can move
+    // focus left.
     if (e.key === 'Backspace' && !otpDigits[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
     }
