@@ -37,6 +37,8 @@ export default function VerifyOtpPage() {
     if (!/^\d*$/.test(val)) return;
 
     const newDigits = [...otpDigits];
+    // Keep the last character when a new digit arrives in an occupied box. Deleting the value
+    // leaves an empty string.
     newDigits[index] = val.slice(-1);
     setOtpDigits(newDigits);
 
