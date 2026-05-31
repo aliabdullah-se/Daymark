@@ -120,6 +120,8 @@ export default function ArticleReaderModal({
   const handleShare = async () => {
     try {
       if (navigator.clipboard) {
+        // Wait for the clipboard write to finish before showing confirmation because the
+        // browser can reject the request.
         await navigator.clipboard.writeText(article.url);
         setCopied(true);
         if (onShowToast) onShowToast('Article link copied to clipboard!');
