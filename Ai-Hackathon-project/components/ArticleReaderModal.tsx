@@ -109,6 +109,7 @@ export default function ArticleReaderModal({
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
 
+    // Both natural completion and a synthesis failure need to release the speaking indicator.
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
 
