@@ -103,6 +103,8 @@ export default function ArticleReaderModal({
       return;
     }
 
+    // The browser shares one speech queue across the page. Clear pending speech before
+    // starting this article.
     window.speechSynthesis.cancel();
     const narrationText = `${article.title}. Reported by ${article.source.name}. ${article.description || ''}`;
     const utterance = new SpeechSynthesisUtterance(narrationText);
