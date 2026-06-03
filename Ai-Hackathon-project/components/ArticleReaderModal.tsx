@@ -66,6 +66,8 @@ export default function ArticleReaderModal({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      // Remove the handler installed by this render so reopening the article cannot accumulate
+      // Escape callbacks.
       window.removeEventListener('keydown', handleKeyDown);
       // Stop browser narration when the reader unmounts or its close handler changes.
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
