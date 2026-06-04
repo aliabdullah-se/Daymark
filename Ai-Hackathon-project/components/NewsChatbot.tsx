@@ -137,6 +137,8 @@ export default function NewsChatbot({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // Only plain Enter takes the send path. Shift+Enter leaves the keyboard event to the
+    // input.
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
