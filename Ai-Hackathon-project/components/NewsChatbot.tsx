@@ -109,6 +109,8 @@ export default function NewsChatbot({
     try {
       // The welcome message is local UI copy. Send only the actual conversation turns.
       const history = nextMessages
+        // The welcome message belongs to the interface. Exclude it from the conversation sent
+        // for a response.
         .filter((m) => m.id !== 'welcome')
         .map((m) => ({ role: m.role, content: m.content }));
 
