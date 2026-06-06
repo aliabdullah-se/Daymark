@@ -101,6 +101,8 @@ export default function NewsChatbot({
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
+    // Build the outgoing history locally because the React state update will only be visible
+    // on a later render.
     const nextMessages = [...messages, userMsg];
     setMessages(nextMessages);
     setInput('');
