@@ -75,6 +75,8 @@ export default function OnboardingModal({
 
   const handleSave = () => {
     onSave({
+      // Start from the existing preferences so fields outside this dialog survive a second
+      // onboarding pass.
       ...preferences,
       readerName: readerName.trim() || 'Reader',
       newspaperTitle: newspaperTitle.trim() || 'DAYMARK',
