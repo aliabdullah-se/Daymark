@@ -68,6 +68,8 @@ export default function OnboardingModal({
 
   const handleKeyDownInterest = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
+      // Consume Enter here so adding a keyword does not also trigger the surrounding form's
+      // default action.
       e.preventDefault();
       addCustomInterest(interestInput);
     }
