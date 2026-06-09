@@ -131,6 +131,8 @@ export default function SettingsModal({
       if (selectedTopics.length > 1) {
         const next = selectedTopics.filter((t) => t !== topic);
         setSelectedTopics(next);
+        // Pass the computed array directly. Reading selectedTopics here would save the list
+        // from before the click.
         handleSavePref({ ...preferences, selectedTopics: next });
       }
     } else {
