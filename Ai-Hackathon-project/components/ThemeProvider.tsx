@@ -146,6 +146,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggleTheme = useCallback(() => {
     setSettings((prev) => {
       let nextTheme: ThemeMode;
+      // Cycle through the saved modes. System and dark can look identical while the OS uses a
+      // dark palette.
       if (prev.theme === 'light') nextTheme = 'dark';
       else if (prev.theme === 'dark') nextTheme = 'system';
       else nextTheme = 'light';
