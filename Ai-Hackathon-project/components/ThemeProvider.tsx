@@ -132,6 +132,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const updateSettings = useCallback((partial: Partial<AppearanceSettings>) => {
     setSettings((prev) => {
+      // Merge against the latest state inside the updater so consecutive changes to different
+      // controls compose.
       const next = { ...prev, ...partial };
       saveStoredAppearanceSettings(next);
       return next;
