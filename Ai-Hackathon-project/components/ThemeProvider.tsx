@@ -89,7 +89,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  // Calculate resolved theme
+  // Keep the stored system preference intact so a later OS appearance change can update the
+  // rendered palette.
   const resolvedTheme: 'light' | 'dark' =
     settings.theme === 'system'
       ? systemIsDark
