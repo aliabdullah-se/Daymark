@@ -62,6 +62,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setSystemIsDark(e.matches);
       };
 
+      // Pair each registration API with its matching cleanup method, including the older
+      // MediaQueryList interface.
       if (mediaQuery.addEventListener) {
         mediaQuery.addEventListener('change', handleChange);
         return () => mediaQuery.removeEventListener('change', handleChange);
