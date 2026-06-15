@@ -142,6 +142,8 @@ export function rankArticles(
         relevanceScore: total,
         rankingReason,
         matchedKeywords: Array.from(new Set(matchedKeywords)),
+        // Components are rounded independently. Their displayed sum can differ from the
+        // bounded total computed above.
         scoreBreakdown: {
           topicScore: Math.round(topicScore),
           keywordScore: Math.round(keywordScore),
