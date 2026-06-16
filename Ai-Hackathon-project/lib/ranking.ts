@@ -132,6 +132,8 @@ export function rankArticles(
 
       let rankingReason = '';
       if (reasons.length > 0) {
+        // Show the first two reasons in evaluation order. The score breakdown still includes
+        // every component.
         rankingReason = reasons.slice(0, 2).join(' • ');
       } else {
         rankingReason = 'Curated general interest from morning wire';
