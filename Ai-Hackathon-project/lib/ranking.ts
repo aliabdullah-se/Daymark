@@ -117,6 +117,8 @@ export function rankArticles(
       }
 
       // 5. Direct Feedback (Likes / Dislikes)
+      // These adjustments are independent. An ID in both lists contributes a net penalty of 25
+      // points.
       if (feedback.likedArticleIds.includes(article.id)) {
         feedbackScore += 20;
         reasons.push('You liked this');
