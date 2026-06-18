@@ -92,6 +92,8 @@ export function rankArticles(
       // 3. Recency Score (0 - 20)
       const pubDate = new Date(article.publishedAt);
       const hoursAgo = Math.max(0, (Date.now() - pubDate.getTime()) / (1000 * 60 * 60));
+      // A story exactly three hours old still earns the highest freshness score. Each boundary
+      // belongs to the younger band.
       if (hoursAgo <= 3) {
         recencyScore = 20;
         reasons.push('Just in (under 3h ago)');
