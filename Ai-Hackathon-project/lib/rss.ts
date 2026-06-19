@@ -297,6 +297,7 @@ export async function fetchAllNews(selectedTopics?: NewsTopic[]): Promise<Articl
     }
   }
 
-  // Sort initially by publication date descending
+  // Sort after duplicate removal so publication time orders the survivors without changing
+  // which copy won.
   return allArticles.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 }
