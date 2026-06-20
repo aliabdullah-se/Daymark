@@ -283,6 +283,8 @@ export async function fetchAllNews(selectedTopics?: NewsTopic[]): Promise<Articl
   const allArticles: Article[] = [];
   const seenUrls = new Set<string>();
 
+  // Settled results follow the input order. The first matching feed keeps a shared article
+  // regardless of network timing.
   for (const res of results) {
     if (res.status === 'fulfilled') {
       for (const article of res.value) {
