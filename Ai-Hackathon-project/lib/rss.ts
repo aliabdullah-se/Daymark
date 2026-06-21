@@ -273,6 +273,8 @@ export function parseRssFeed(
 }
 
 export async function fetchAllNews(selectedTopics?: NewsTopic[]): Promise<Article[]> {
+  // An empty topic list requests every desk. A nonempty list is matched against source
+  // categories before fetching.
   const sourcesToFetch = selectedTopics && selectedTopics.length > 0
     ? FEED_SOURCES.filter((s) => selectedTopics.includes(s.category))
     : FEED_SOURCES;
