@@ -169,6 +169,8 @@ function estimateReadTime(text: string): number {
   // Estimate assuming full article is about 4x the summary
   const estimatedFullWords = Math.max(words * 4, 300);
   const minutes = Math.ceil(estimatedFullWords / 200); // 200 words per minute
+  // Keep short summaries at two minutes and cap unusually long feed entries at ten for the
+  // pace filter.
   return Math.min(Math.max(minutes, 2), 10);
 }
 
