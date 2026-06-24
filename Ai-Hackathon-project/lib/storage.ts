@@ -458,6 +458,8 @@ export function saveStoredAppearanceSettings(settings: AppearanceSettings): void
 export function resetStoredAppearanceSettings(): AppearanceSettings {
   if (typeof window === 'undefined') return DEFAULT_APPEARANCE_SETTINGS;
   try {
+    // Store the defaults under the same key used for edits so other tabs receive an ordinary
+    // settings update.
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(DEFAULT_APPEARANCE_SETTINGS));
   } catch (e) {
     console.error('Failed to reset appearance settings:', e);
