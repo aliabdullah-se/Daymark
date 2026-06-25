@@ -433,6 +433,8 @@ export function getStoredAppearanceSettings(): AppearanceSettings {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_APPEARANCE_SETTINGS;
     const parsed = JSON.parse(raw);
+    // Apply the size override after spreading the saved values so an out-of-range font cannot
+    // bypass the bounds.
     return {
       ...DEFAULT_APPEARANCE_SETTINGS,
       ...parsed,
