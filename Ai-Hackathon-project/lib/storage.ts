@@ -404,6 +404,8 @@ export function saveCurrentEdition(edition: SavedEdition): void {
   if (typeof window === 'undefined') return;
   try {
     const existing = getStoredEditions();
+    // Remove the previous snapshot with this ID before prepending its replacement so it
+    // occupies only one archive slot.
     const filtered = existing.filter((e) => e.id !== edition.id);
     // Keep the current save first and cap the browser archive at 30 editions.
     const updated = [edition, ...filtered].slice(0, 30);
