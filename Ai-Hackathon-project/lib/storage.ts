@@ -256,6 +256,8 @@ export function addLearningSignal(signal: Omit<LearningSignal, 'id' | 'timestamp
       id: `sig-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       timestamp: new Date().toISOString(),
     };
+    // Prepending puts the oldest item at the end, so slicing retains the latest fifty recorded
+    // interactions.
     const updated = [newSignal, ...existing].slice(0, 50);
     localStorage.setItem(SIGNALS_KEY, JSON.stringify(updated));
   } catch (e) {
