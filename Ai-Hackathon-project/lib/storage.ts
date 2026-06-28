@@ -148,6 +148,8 @@ export function getStoredPreferences(): UserPreferences {
   try {
     const raw = localStorage.getItem(PREFS_KEY) || localStorage.getItem(LEGACY_PREFS_KEY);
     if (!raw) return DEFAULT_PREFERENCES;
+    // Defaults fill keys absent from earlier versions. Explicit values in the saved object
+    // take precedence.
     const prefs: UserPreferences = { ...DEFAULT_PREFERENCES, ...JSON.parse(raw) };
     if (
       !prefs.newspaperTitle ||
