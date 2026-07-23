@@ -1072,6 +1072,8 @@ export default function DaymarkBroadsheetPage() {
 
     speechScript += `This concludes your morning audio brief. Explore further in your DAYMARK digital broadsheet.`;
 
+    // Clear pending browser speech before queuing the new briefing to avoid replaying a
+    // previous edition first.
     window.speechSynthesis.cancel();
 
     // Strip formatting markers and keep link labels so the speech engine reads the prose
