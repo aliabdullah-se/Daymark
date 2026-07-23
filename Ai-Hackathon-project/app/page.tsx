@@ -1057,6 +1057,8 @@ export default function DaymarkBroadsheetPage() {
       speechScript += `Executive Summary: ${aiExecutiveSummary}. `;
     }
 
+    // The briefing can use summaries derived from the local ranking when generated takeaways
+    // are unavailable.
     const takeawaysToRead = aiTakeaways || keyTakeaways;
     if (takeawaysToRead && takeawaysToRead.length > 0) {
       speechScript += `Here are today's three key takeaways synthesized by Gemini AI. `;
