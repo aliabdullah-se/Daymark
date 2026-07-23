@@ -42,6 +42,8 @@ export default function ArchivePage() {
   }, []);
 
   const handleDelete = (id: string, e: React.MouseEvent) => {
+    // Stop the click before confirmation so cancelling a deletion cannot also open the row's
+    // preview.
     e.stopPropagation();
     if (confirm('Remove this edition from your historical archive?')) {
       deleteStoredEdition(id);
