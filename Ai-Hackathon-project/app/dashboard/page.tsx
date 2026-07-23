@@ -51,6 +51,8 @@ export default function DashboardPage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
+  // Defer the browser storage reads until mount so the server and the first client render
+  // share the same defaults.
   useEffect(() => {
     const user = getCurrentUser();
     const prefs = getStoredPreferences();
