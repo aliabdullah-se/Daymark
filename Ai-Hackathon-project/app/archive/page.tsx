@@ -61,6 +61,8 @@ export default function ArchivePage() {
     const ed = edition || selectedEdition;
     if (ed) {
       setSelectedEdition(ed);
+      // Preserve the tab title separately because the printable edition can belong to a
+      // differently named paper.
       const originalTitle = document.title;
       document.title = `DAYMARK - ${ed.title || userTitle} - ${ed.dateStr}`;
       // Let React render the selected archived issue before the browser starts printing.
