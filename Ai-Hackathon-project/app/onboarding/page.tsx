@@ -53,6 +53,8 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     const user = getCurrentUser();
+    // Preserve the onboarding destination through login and stop before populating the form
+    // from anonymous preferences.
     if (!user) {
       window.location.href = '/login?redirect=/onboarding';
       return;
