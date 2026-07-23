@@ -1074,6 +1074,8 @@ export default function DaymarkBroadsheetPage() {
 
     window.speechSynthesis.cancel();
 
+    // Strip formatting markers and keep link labels so the speech engine reads the prose
+    // without the URLs.
     const cleanSpeech = speechScript
       .replace(/[#*_`>~-]/g, ' ')
       .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
