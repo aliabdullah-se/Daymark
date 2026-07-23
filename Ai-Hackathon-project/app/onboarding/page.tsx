@@ -89,6 +89,8 @@ export default function OnboardingPage() {
   };
 
   const removeCustomInterest = (interestToRemove: string) => {
+    // Removal uses the spelling stored on the chip. Case folding is only needed when checking
+    // a new entry.
     setCustomInterests(customInterests.filter((i) => i !== interestToRemove));
   };
 
