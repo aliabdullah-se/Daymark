@@ -1128,6 +1128,8 @@ export default function DaymarkBroadsheetPage() {
   };
 
   const handleChangeAudioRate = (rate: number) => {
+    // The rate is copied onto each new utterance at construction time. This state change
+    // affects the next briefing.
     setAudioPlaybackRate(rate);
     showToast(`Audio speed set to ${rate}x`);
   };
