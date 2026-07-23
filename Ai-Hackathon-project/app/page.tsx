@@ -978,6 +978,8 @@ export default function DaymarkBroadsheetPage() {
     });
 
     const newEdition: SavedEdition = {
+      // Timestamp IDs let separate manual saves on the same calendar day carry distinct
+      // identifiers.
       id: `edition-${Date.now()}`,
       dateStr: dateFormatted,
       savedAt: today.toISOString(),
