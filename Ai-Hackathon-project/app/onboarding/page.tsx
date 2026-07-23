@@ -94,6 +94,8 @@ export default function OnboardingPage() {
 
   const handleFinish = () => {
     setIsSaving(true);
+    // Carry forward settings outside this wizard before applying the choices from its three
+    // steps.
     const updated: UserPreferences = {
       ...preferences,
       readerName: readerName.trim() || 'Reader',
