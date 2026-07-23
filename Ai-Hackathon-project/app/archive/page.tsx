@@ -31,6 +31,8 @@ export default function ArchivePage() {
     setEditions(loaded);
     const prefs = getStoredPreferences();
     const user = getCurrentUser();
+    // Use the signed-in reader's masthead when both the profile and local preferences supply a
+    // title.
     const rawTitle = user?.paperTitle || prefs.newspaperTitle || 'DAYMARK';
     setUserTitle(
       rawTitle.toUpperCase().includes('BROADSIDE') ||
