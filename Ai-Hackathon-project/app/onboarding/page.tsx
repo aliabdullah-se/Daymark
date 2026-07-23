@@ -104,6 +104,8 @@ export default function OnboardingPage() {
       onboarded: true,
     };
 
+    // Persist the completion flag before navigating so the front page can skip its own
+    // onboarding prompt.
     saveStoredPreferences(updated);
 
     // Record the initial preferences in the learning timeline alongside later feedback.
