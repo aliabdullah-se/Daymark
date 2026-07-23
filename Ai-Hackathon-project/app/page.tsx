@@ -935,6 +935,8 @@ export default function DaymarkBroadsheetPage() {
   };
 
   const handleDismissSuggestedInterest = async (topic: string) => {
+    // Mark the suggestion dismissed immediately so the interface can respond before the
+    // network request completes.
     setSuggestedInterests((prev) =>
       prev.map((s) => (s.topic.toLowerCase() === topic.toLowerCase() ? { ...s, dismissed: true } : s))
     );
