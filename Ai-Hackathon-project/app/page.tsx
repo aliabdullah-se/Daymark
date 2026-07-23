@@ -986,6 +986,8 @@ export default function DaymarkBroadsheetPage() {
       leadHeadline: rankedArticles[0]?.title || 'Morning Edition',
       articlesCount: rankedArticles.length,
       takeaways: keyTakeaways.map((t) => t.takeaway),
+      // Manual snapshots keep up to eighteen articles, three more than the automatic daily
+      // archive.
       articles: rankedArticles.slice(0, 18),
       preferencesSnapshot: { ...preferences },
     };
