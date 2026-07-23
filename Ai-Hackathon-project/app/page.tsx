@@ -1104,6 +1104,8 @@ export default function DaymarkBroadsheetPage() {
     };
 
     utterance.onerror = () => {
+      // An interrupted utterance can take the error path without reaching onend, so it needs
+      // its own timer cleanup.
       clearInterval(heartbeatInterval);
       setIsPlayingAudio(false);
       setIsAudioPaused(false);
