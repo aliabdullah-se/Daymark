@@ -61,6 +61,8 @@ export default function OnboardingPage() {
     setPreferences(loaded);
     setReaderName(user?.name || loaded.readerName || 'Reader');
     setNewspaperTitle(user?.paperTitle || loaded.newspaperTitle || 'DAYMARK');
+    // Seed four desks only for an empty selection so a returning reader's narrower choice
+    // stays intact.
     setSelectedTopics(loaded.selectedTopics.length > 0 ? loaded.selectedTopics : ['technology', 'world', 'business', 'science']);
     setCustomInterests(loaded.customInterests.length > 0 ? loaded.customInterests : ['Artificial Intelligence', 'Clean Energy']);
     setReadingPace(loaded.readingPace || 'standard');
