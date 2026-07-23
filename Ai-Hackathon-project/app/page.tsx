@@ -1087,6 +1087,8 @@ export default function DaymarkBroadsheetPage() {
     // Chromium pause bug workaround
     const heartbeatInterval = setInterval(() => {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        // Respect a manual pause during the keepalive cycle so the timer cannot restart audio
+        // on its own.
         if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
           window.speechSynthesis.pause();
           window.speechSynthesis.resume();
