@@ -881,6 +881,8 @@ export default function DaymarkBroadsheetPage() {
           articleTitle: article.title,
           category: article.category,
           customInterests: preferences.customInterests,
+          // JSON serialization omits an undefined key so a reader without a local key sends no
+          // credential field.
           geminiApiKey: getGeminiApiKey() || undefined,
         }),
       });
