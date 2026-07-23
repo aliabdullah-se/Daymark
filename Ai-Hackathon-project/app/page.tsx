@@ -895,6 +895,8 @@ export default function DaymarkBroadsheetPage() {
 
   const handleAcceptSuggestedInterest = async (topic: string, category: NewsTopic | string = 'technology') => {
     const currentCustom = preferences.customInterests || [];
+    // Custom interests use exact string equality here, while the suggestion status below
+    // matches topics case-insensitively.
     if (!currentCustom.includes(topic)) {
       const updatedPrefs: UserPreferences = {
         ...preferences,
