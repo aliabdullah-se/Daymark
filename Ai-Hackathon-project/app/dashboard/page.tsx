@@ -63,6 +63,7 @@ export default function DashboardPage() {
     if (user?.paperTitle || prefs.newspaperTitle) {
       setPaperTitle(user?.paperTitle || prefs.newspaperTitle);
     }
+    // This badge counts saved editions, including separate snapshots taken on the same day.
     setEditionsCount(editions.length);
   }, []);
 
