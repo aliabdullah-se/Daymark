@@ -1066,6 +1066,7 @@ export default function DaymarkBroadsheetPage() {
     }
 
     speechScript += `Now, today's lead stories from the morning wire: `;
+    // Only the first three of the five candidate stories enter the narrated headline segment.
     topStories.slice(0, 3).forEach((art, idx) => {
       speechScript += `Story ${idx + 1}, in ${art.category}: ${art.title}. Reporting by ${art.source.name}. ${art.description}. `;
     });
