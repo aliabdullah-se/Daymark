@@ -1004,6 +1004,8 @@ export default function DaymarkBroadsheetPage() {
   const handleDeleteEdition = (id: string) => {
     deleteStoredEdition(id);
     setSavedEditions(getStoredEditions());
+    // Deleting the issue currently on screen switches the source back to live articles.
+    // Removing another issue leaves it open.
     if (activeEdition?.id === id) {
       setActiveEdition(null);
     }
