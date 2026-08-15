@@ -599,6 +599,8 @@ export default function DaymarkBroadsheetPage() {
       showToast('This edition contains no stories to export');
       return;
     }
+    // A desk filter preselects its magazine when the print dialog opens. The all-topics view
+    // starts with the whole issue.
     if (selectedTopicFilter !== 'all') {
       handleSelectMagazineToPrint(selectedTopicFilter);
     } else {
