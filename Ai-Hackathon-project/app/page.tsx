@@ -245,6 +245,8 @@ export default function DaymarkBroadsheetPage() {
         throw new Error(`Failed to load wire feed (status ${res.status})`);
       }
       const data = await res.json();
+      // A successful response with an empty article array can clear the feed. A malformed
+      // payload leaves the previous articles intact.
       if (data.success && Array.isArray(data.articles)) {
         setRawArticles(data.articles);
       } else {
