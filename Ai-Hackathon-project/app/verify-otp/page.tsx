@@ -104,6 +104,8 @@ export default function VerifyOtpPage() {
 
   const handleQuickFillDemo = () => {
     if (!dispatchedCode) return;
+    // Filling the demo code updates the inputs only. The form still uses the verification
+    // endpoint.
     setOtpDigits(dispatchedCode.split(''));
     setError(null);
   };
