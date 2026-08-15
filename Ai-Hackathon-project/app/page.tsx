@@ -735,6 +735,7 @@ export default function DaymarkBroadsheetPage() {
       })
       .catch((err) => console.warn('Sync like counter warning:', err));
 
+    // Only a new upvote generates a learning event. Undoing a like still updates the counter.
     if (!isLiked) {
       addLearningSignal({
         type: 'upvote',
