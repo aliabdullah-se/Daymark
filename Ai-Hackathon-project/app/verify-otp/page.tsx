@@ -134,6 +134,8 @@ export default function VerifyOtpPage() {
         setCurrentUser(data.user);
 
         const currentPrefs = getStoredPreferences();
+        // Merge the verified identity into local preferences so custom topics and reading
+        // choices survive verification.
         saveStoredPreferences({
           ...currentPrefs,
           readerName: data.user.name,
