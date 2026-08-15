@@ -404,6 +404,7 @@ export default function DaymarkBroadsheetPage() {
 
   // Auto-save today's edition to archive if not yet present today
   useEffect(() => {
+    // An archived issue or fewer than four visible stories cannot trigger the daily snapshot.
     if (!activeEdition && rankedArticles.length > 3 && typeof window !== 'undefined') {
       const todayDateStr = new Date().toLocaleDateString('en-US', {
         weekday: 'long',
