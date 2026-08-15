@@ -33,6 +33,7 @@ export default function SignupPage() {
   const handleQuickFill = () => {
     setFullName('Sarah Lin');
     setEmail('sarah.lin@example.com');
+    // Each quick fill generates a new password even though the sample address stays fixed.
     setPassword(crypto.randomUUID());
     setPaperTitle('DAYMARK');
   };
