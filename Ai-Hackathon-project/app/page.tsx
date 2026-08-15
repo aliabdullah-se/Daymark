@@ -786,6 +786,7 @@ export default function DaymarkBroadsheetPage() {
     const currentAffinity = feedback.topicAffinities[article.category] || 0;
     const newTopicAffinities = {
       ...feedback.topicAffinities,
+      // A new dislike subtracts two points down to the floor. Undoing it restores one point.
       [article.category]: Math.max(currentAffinity + (isDisliked ? 1 : -2), -5),
     };
 
