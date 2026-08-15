@@ -191,6 +191,8 @@ export default function DaymarkBroadsheetPage() {
       setPreferences(getStoredPreferences());
       setHasGeminiKey(!!getGeminiApiKey());
     };
+    // Storage events arrive from other documents on this origin. The writing tab updates its
+    // own state directly.
     window.addEventListener('storage', syncSession);
     return () => window.removeEventListener('storage', syncSession);
   }, []);
