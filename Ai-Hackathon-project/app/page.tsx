@@ -111,6 +111,8 @@ export default function DaymarkBroadsheetPage() {
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
+      // An older timeout should leave a different, newer toast visible. Repeated identical
+      // messages share the same comparison key.
       setToastMessage((curr) => (curr === msg ? null : curr));
     }, 3200);
   };
