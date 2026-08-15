@@ -470,6 +470,8 @@ export default function DaymarkBroadsheetPage() {
 
       const titleToUse = target ? target.title : currentEditionMeta.editionName;
       const originalTitle = document.title;
+      // Browsers may use the document title as the suggested filename when saving the issue to
+      // PDF.
       document.title = `DAYMARK - ${titleToUse} - ${currentEditionMeta.date}`;
 
       // 150ms timeout ensures React renders the print DOM before browser spooling
