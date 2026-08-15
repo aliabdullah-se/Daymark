@@ -276,6 +276,8 @@ export default function DaymarkBroadsheetPage() {
     // Use the saved article pool when browsing an edition. A refresh of the live wire should
     // not replace its stories.
     const sourceList = activeEdition ? activeEdition.articles : rawArticles;
+    // Saved issues preserve a pool of stories. Their order still reflects the reader's current
+    // preferences and feedback.
     const ranked = rankArticles(sourceList, preferences, feedback, false);
 
     // Filter by topic if active
