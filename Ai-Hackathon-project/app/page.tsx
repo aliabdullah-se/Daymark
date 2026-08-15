@@ -614,6 +614,8 @@ export default function DaymarkBroadsheetPage() {
       name: 'Full Morning Broadsheet',
       count: rankedArticles.length,
     });
+    // Count the same slots used by the front-page exporter so a short issue advertises only
+    // the stories available.
     const fpCount = [leadArticle, ...secondaryArticles, ...wireBriefs].filter(Boolean).length;
     if (fpCount > 0) {
       list.push({
