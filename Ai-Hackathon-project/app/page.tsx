@@ -817,6 +817,8 @@ export default function DaymarkBroadsheetPage() {
     const currentAffinity = feedback.topicAffinities[article.category] || 0;
     const updatedFeedback: UserFeedback = {
       ...feedback,
+      // Skipping hides this ID and makes a smaller adjustment to future stories in the same
+      // category.
       skippedArticleIds: [...feedback.skippedArticleIds, article.id],
       topicAffinities: {
         ...feedback.topicAffinities,
