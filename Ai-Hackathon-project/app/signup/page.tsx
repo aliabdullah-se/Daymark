@@ -65,6 +65,8 @@ export default function SignupPage() {
           name: cleanName,
           email: cleanEmail,
           password,
+          // Submit the masthead in the same uppercase form that will be stored in the local
+          // preferences.
           paperTitle: cleanTitle.toUpperCase(),
         }),
       });
