@@ -582,6 +582,8 @@ export default function DaymarkBroadsheetPage() {
 
   const handlePrintSavedEdition = useCallback(
     (edition: SavedEdition) => {
+      // Build the print target from the stored issue so exporting it leaves the live story
+      // selection alone.
       const target = {
         id: edition.id,
         title: `${edition.title || 'DAYMARK'} (${edition.dateStr})`,
