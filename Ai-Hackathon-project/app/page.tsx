@@ -139,6 +139,7 @@ export default function DaymarkBroadsheetPage() {
     }
 
     const loadedPrefs = getStoredPreferences();
+    // Match legacy titles by substring so names containing a former masthead also migrate.
     if (
       loadedPrefs.newspaperTitle &&
       (loadedPrefs.newspaperTitle.toUpperCase().includes('BROADSIDE') ||
