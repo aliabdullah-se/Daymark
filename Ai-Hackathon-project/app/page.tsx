@@ -378,6 +378,8 @@ export default function DaymarkBroadsheetPage() {
 
   // Synthesize Today's 3 Key Takeaways
   const keyTakeaways = useMemo(() => {
+    // Derive the takeaway order from the visible ranking so a filter change also updates the
+    // briefing.
     return rankedArticles.slice(0, 3).map((art, idx) => {
       const shortSummary =
         art.description.length > 130 ? art.description.slice(0, 125).trim() + '...' : art.description;
