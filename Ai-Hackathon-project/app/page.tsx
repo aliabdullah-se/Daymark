@@ -517,6 +517,8 @@ export default function DaymarkBroadsheetPage() {
         return;
       }
       if (id === 'frontpage') {
+        // Reassemble the front page in reading order and drop the empty lead slot when no
+        // story is available.
         const fpArticles = [leadArticle, ...secondaryArticles, ...wireBriefs].filter(Boolean) as ScoredArticle[];
         setSelectedPrintMagazine({
           id: 'frontpage',
