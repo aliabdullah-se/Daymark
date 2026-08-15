@@ -62,6 +62,8 @@ export default function VerifyOtpPage() {
     const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
     if (!pasted) return;
 
+    // Start with the current boxes because a partial paste replaces only the prefix and leaves
+    // later digits intact.
     const newDigits = [...otpDigits];
     for (let i = 0; i < pasted.length; i++) {
       newDigits[i] = pasted[i];
