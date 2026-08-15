@@ -209,6 +209,8 @@ export default function DaymarkBroadsheetPage() {
     showToast('Gemini AI is analyzing & synthesizing today\'s broadsheet...');
     try {
       const res = await fetchGeminiTakeaways(rankedArticles, preferences);
+      // Require at least one usable list entry before replacing previously displayed
+      // takeaways.
       if (res.success && Array.isArray(res.takeaways) && res.takeaways.length > 0) {
         setAiTakeaways(res.takeaways);
         if (res.executiveSummary) {
