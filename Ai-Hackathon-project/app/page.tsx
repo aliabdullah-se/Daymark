@@ -241,6 +241,8 @@ export default function DaymarkBroadsheetPage() {
           : '/api/news';
 
       const res = await fetch(url);
+      // Fetch resolves for HTTP error responses too. Handle the status before attempting to
+      // parse a feed.
       if (!res.ok) {
         throw new Error(`Failed to load wire feed (status ${res.status})`);
       }
