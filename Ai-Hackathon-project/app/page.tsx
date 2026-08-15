@@ -394,6 +394,8 @@ export default function DaymarkBroadsheetPage() {
 
   // "Outside Your Bubble" (Blindspot story outside user's selected desks)
   const blindspotArticle = useMemo(() => {
+    // Look beyond the filtered issue for discovery candidates. A selected desk alone cannot
+    // supply an outside perspective.
     const unselected = rawArticles.filter(
       (art) => !preferences.selectedTopics.includes(art.category) && !feedback.skippedArticleIds.includes(art.id)
     );
