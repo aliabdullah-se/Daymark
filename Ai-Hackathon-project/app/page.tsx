@@ -148,6 +148,8 @@ export default function DaymarkBroadsheetPage() {
       loadedPrefs.newspaperTitle = 'DAYMARK';
       saveStoredPreferences(loadedPrefs);
     }
+    // The account carries a second copy of the title. Migrating only preferences would leave
+    // the old name in the profile.
     if (
       user &&
       user.paperTitle &&
