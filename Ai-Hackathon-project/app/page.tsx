@@ -287,6 +287,8 @@ export default function DaymarkBroadsheetPage() {
 
     // Filter by search query
     if (searchQuery.trim()) {
+      // The trim above only detects blank input. Spaces around a nonempty query remain part of
+      // the substring search.
       const q = searchQuery.toLowerCase();
       filtered = filtered.filter(
         (a) => a.title.toLowerCase().includes(q) || a.description.toLowerCase().includes(q)
