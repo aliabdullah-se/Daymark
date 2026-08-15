@@ -122,6 +122,8 @@ export default function DaymarkBroadsheetPage() {
     // Support instant demo via URL param (?demo=reader, ?demo=true, ?demo=judge)
     const demoVal = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('demo') : null;
     const isDemoParam = demoVal === 'judge' || demoVal === 'reader' || demoVal === 'true';
+    // A demo link only seeds an empty session, so opening it while signed in preserves the
+    // current reader.
     if (!user && isDemoParam) {
       saveStoredUser(DEMO_JUDGE_USER);
       setCurrentUser(DEMO_JUDGE_USER);
