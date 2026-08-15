@@ -143,6 +143,8 @@ export default function ProfileLearningPage() {
     const isSelected = preferences.selectedTopics.includes(topic.id);
     const affinity = feedback.topicAffinities[topic.id] || 0;
     const baseWeight = isSelected ? 65 : 15;
+    // Each affinity point shifts the display by seven points before rounding and clamping to
+    // the 5-100 range.
     const computed = Math.min(Math.max(Math.round(baseWeight + affinity * 7), 5), 100);
 
     return {
