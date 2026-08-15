@@ -94,6 +94,8 @@ export default function SignupPage() {
         );
 
         setTimeout(() => {
+          // Encode the nested redirect separately so its query parameters remain part of the
+          // destination URL.
           const dest = `/verify-otp?email=${encodeURIComponent(cleanEmail)}&redirect=${encodeURIComponent(redirectParam || '/onboarding')}`;
           window.location.href = dest;
         }, 1200);
