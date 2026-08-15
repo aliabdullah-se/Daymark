@@ -110,6 +110,8 @@ export default function VerifyOtpPage() {
 
   const handleVerify = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    // Join the fields as text to keep leading zeros and expose any missing digit through the
+    // resulting length.
     const fullCode = otpDigits.join('');
     if (fullCode.length < 6) {
       setError('Please enter all 6 digits of your verification code.');
