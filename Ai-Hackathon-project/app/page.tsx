@@ -686,6 +686,8 @@ export default function DaymarkBroadsheetPage() {
     setRawArticles((prev) =>
       prev.map((a) => (a.id === article.id ? { ...a, likesCount: updatedLikesCount } : a))
     );
+    // The open reader holds its own article snapshot. Updating the feed alone leaves its
+    // displayed count stale.
     if (readingArticle && readingArticle.id === article.id) {
       setReadingArticle((prev) => (prev ? { ...prev, likesCount: updatedLikesCount } : prev));
     }
