@@ -567,6 +567,8 @@ export default function DaymarkBroadsheetPage() {
         return;
       }
       if (id === 'opinion') {
+        // The opinion print section collects every desk outside the four named sections,
+        // including health, environment and culture.
         const list = rankedArticles.filter((a) => !['technology', 'world', 'business', 'science'].includes(a.category));
         setSelectedPrintMagazine({
           id: 'opinion',
