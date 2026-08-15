@@ -423,6 +423,8 @@ export default function DaymarkBroadsheetPage() {
           leadHeadline: rankedArticles[0]?.title || 'Daily Broadsheet Edition',
           articlesCount: rankedArticles.length,
           takeaways: keyTakeaways.map((t) => t.takeaway),
+          // The count describes the full ranking even though the automatic snapshot retains
+          // only the first fifteen stories.
           articles: rankedArticles.slice(0, 15),
           preferencesSnapshot: preferences,
         };
