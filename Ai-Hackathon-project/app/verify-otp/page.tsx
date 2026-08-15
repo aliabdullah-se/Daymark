@@ -151,6 +151,8 @@ export default function VerifyOtpPage() {
         });
 
         setSuccessMsg('Press credentials verified! Redirecting to Today\'s Paper...');
+        // Keep the success state visible briefly before navigation replaces the verification
+        // form.
         setTimeout(() => {
           window.location.href = redirectPath;
         }, 400);
