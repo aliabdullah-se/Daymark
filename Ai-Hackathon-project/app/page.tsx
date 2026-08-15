@@ -724,6 +724,7 @@ export default function DaymarkBroadsheetPage() {
     })
       .then((res) => res.json())
       .then((data) => {
+        // Use a numeric server count even when it is zero to reconcile the optimistic total.
         if (data && data.success && typeof data.likesCount === 'number') {
           setRawArticles((prev) =>
             prev.map((a) => (a.id === article.id ? { ...a, likesCount: data.likesCount } : a))
