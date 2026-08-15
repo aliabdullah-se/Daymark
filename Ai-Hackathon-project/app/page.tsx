@@ -851,6 +851,8 @@ export default function DaymarkBroadsheetPage() {
     setFeedback(updatedFeedback);
     saveStoredFeedback(updatedFeedback);
 
+    // Removing a clipping updates the saved list without submitting another positive learning
+    // signal.
     if (!isSaved) {
       addLearningSignal({
         type: 'save',
