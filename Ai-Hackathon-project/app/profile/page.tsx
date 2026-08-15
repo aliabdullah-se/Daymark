@@ -142,6 +142,8 @@ export default function ProfileLearningPage() {
   const topicWeights = AVAILABLE_TOPICS.map((topic) => {
     const isSelected = preferences.selectedTopics.includes(topic.id);
     const affinity = feedback.topicAffinities[topic.id] || 0;
+    // An unselected desk still starts with a positive weight so reader feedback can raise its
+    // visibility.
     const baseWeight = isSelected ? 65 : 15;
     // Each affinity point shifts the display by seven points before rounding and clamping to
     // the 5-100 range.
