@@ -373,6 +373,8 @@ export default function DaymarkBroadsheetPage() {
 
   // Lead, Secondary, and Wire splits
   const leadArticle = rankedArticles[0] || null;
+  // Use adjacent exclusive slice bounds so the four secondary slots and seven briefs never
+  // repeat the lead or each other.
   const secondaryArticles = rankedArticles.slice(1, 5);
   const wireBriefs = rankedArticles.slice(5, 12);
 
