@@ -84,6 +84,8 @@ export default function ProfileLearningPage() {
       saveStoredPreferences(updatedPrefs);
     }
 
+    // Refresh suggestion status even if the interest already existed and no preference write
+    // was necessary.
     setSuggestedInterests((prev) =>
       prev.map((s) => (s.topic.toLowerCase() === topic.toLowerCase() ? { ...s, accepted: true } : s))
     );
