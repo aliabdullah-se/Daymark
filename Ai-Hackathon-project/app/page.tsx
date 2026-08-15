@@ -303,6 +303,8 @@ export default function DaymarkBroadsheetPage() {
 
   // Contextual Edition Metadata for the currently viewed newspaper edition
   const currentEditionMeta = useMemo(() => {
+    // An open archive owns the masthead even when a bookmark or desk filter narrows the
+    // visible stories.
     if (activeEdition) {
       return {
         id: activeEdition.id,
