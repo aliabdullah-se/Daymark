@@ -78,6 +78,8 @@ export default function SignupPage() {
           ...currentPrefs,
           readerName: cleanName,
           newspaperTitle: cleanTitle.toUpperCase(),
+          // Registration seeds the reader details while leaving onboarding incomplete until
+          // the next step.
           onboarded: false,
         });
 
