@@ -78,6 +78,8 @@ export default function VerifyOtpPage() {
       setError('Please provide your subscriber email address.');
       return;
     }
+    // A resend has its own pending state so the interface can distinguish code delivery from
+    // verification.
     setIsResending(true);
     setError(null);
     try {
