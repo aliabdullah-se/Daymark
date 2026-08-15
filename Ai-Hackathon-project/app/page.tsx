@@ -330,6 +330,8 @@ export default function DaymarkBroadsheetPage() {
         isArchive: false,
       };
     }
+    // The record type requires a label for every news topic, keeping new desks visible to the
+    // type checker.
     const topicLabels: Record<NewsTopic, { name: string; subhead: string }> = {
       technology: { name: 'Technology & AI Edition', subhead: 'Frontiers in Computing, Intelligence & Engineering' },
       world: { name: 'World Affairs Edition', subhead: 'Global Geopolitics, Diplomacy & International Reports' },
