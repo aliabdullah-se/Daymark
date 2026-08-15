@@ -43,6 +43,7 @@ export default function SignupPage() {
 
     // Default the display fields and normalize the email before assembling the request.
     const cleanName = fullName.trim() || 'Subscriber';
+    // Use the same normalized address for registration and the subsequent verification link.
     const cleanEmail = email.trim().toLowerCase();
     const cleanTitle = paperTitle.trim() || 'DAYMARK';
 
