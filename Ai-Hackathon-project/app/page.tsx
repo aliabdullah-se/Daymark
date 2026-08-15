@@ -412,6 +412,8 @@ export default function DaymarkBroadsheetPage() {
         year: 'numeric',
       });
       const existing = getStoredEditions();
+      // The duplicate check uses the reader's local calendar date. The UTC date in the
+      // generated ID can differ near midnight.
       const alreadySaved = existing.some((e) => e.dateStr === todayDateStr);
       if (!alreadySaved) {
         const todayEdition: SavedEdition = {
