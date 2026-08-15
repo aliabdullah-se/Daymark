@@ -254,6 +254,8 @@ export default function DaymarkBroadsheetPage() {
       console.error('Fetch news error:', err);
       setError(err?.message || 'Could not connect to live wire');
     } finally {
+      // The initial load and manual refresh share this request, so either completion path must
+      // release both indicators.
       setIsLoading(false);
       setIsRefreshing(false);
     }
