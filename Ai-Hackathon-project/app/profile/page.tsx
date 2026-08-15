@@ -88,6 +88,8 @@ export default function ProfileLearningPage() {
       prev.map((s) => (s.topic.toLowerCase() === topic.toLowerCase() ? { ...s, accepted: true } : s))
     );
 
+    // The learning timeline groups this action by desk while retaining the suggested phrase in
+    // the title.
     addLearningSignal({
       type: 'calibrate',
       articleTitle: `Added Inferred Lens: ${topic}`,
