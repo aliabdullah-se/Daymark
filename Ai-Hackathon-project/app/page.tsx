@@ -697,6 +697,8 @@ export default function DaymarkBroadsheetPage() {
     const currentAffinity = feedback.topicAffinities[article.category] || 0;
     const newTopicAffinities = {
       ...feedback.topicAffinities,
+      // A like adds 1.5 up to the cap. Removing it subtracts one, so a round trip can leave a
+      // residual preference.
       [article.category]: Math.min(currentAffinity + (isLiked ? -1 : 1.5), 5),
     };
 
