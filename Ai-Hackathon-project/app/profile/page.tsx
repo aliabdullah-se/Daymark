@@ -51,6 +51,8 @@ export default function ProfileLearningPage() {
     const sigs = getLearningSignals();
     const user = getCurrentUser();
 
+    // Populate the profile from local data first so suggestions can arrive later without
+    // blocking the reading history.
     setPreferences(prefs);
     setFeedback(fb);
     setSignals(sigs);
