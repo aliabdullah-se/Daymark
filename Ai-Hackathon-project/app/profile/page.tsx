@@ -99,6 +99,8 @@ export default function ProfileLearningPage() {
     setTimeout(() => setFeedbackMsg(null), 3000);
 
     try {
+      // Read the account again when accepting because the profile can remain open through a
+      // session change.
       const activeUser = getCurrentUser();
       await fetch('/api/ai/learn', {
         method: 'POST',
