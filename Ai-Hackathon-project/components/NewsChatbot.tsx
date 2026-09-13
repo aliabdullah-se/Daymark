@@ -164,6 +164,8 @@ export default function NewsChatbot({
       return;
     }
 
+    // Selecting the active response toggles it off. Selecting another response starts a new
+    // narration below.
     if (speakingId === id) {
       window.speechSynthesis.cancel();
       setSpeakingId(null);
