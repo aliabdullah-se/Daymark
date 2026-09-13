@@ -110,6 +110,8 @@ export default function ArticleReaderModal({
     window.speechSynthesis.cancel();
     const narrationText = `${article.title}. Reported by ${article.source.name}. ${article.description || ''}`;
     const utterance = new SpeechSynthesisUtterance(narrationText);
+    // Article narration starts at normal speed independently of the morning briefing's rate
+    // control.
     utterance.rate = 1.0;
     utterance.pitch = 1.0;
 
