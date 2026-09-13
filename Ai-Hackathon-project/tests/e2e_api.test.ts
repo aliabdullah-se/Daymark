@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:3000';
 
 describe('Live E2E API Verification Suite', () => {
+  // Registration, verification and login share this identity and depend on running in that
+  // order.
   const testEmail = `e2e_user_${Date.now()}@daymark-test.com`;
   const testPassword = 'DaymarkSecure2026!';
   let testArticleId = '';
