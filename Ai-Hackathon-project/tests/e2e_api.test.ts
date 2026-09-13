@@ -128,6 +128,8 @@ describe('Live E2E API Verification Suite', () => {
     const data = await res.json();
     assert.equal(data.success, true);
     assert.ok(data.likes);
+    // A count of zero is a valid result. Detect a missing entry by checking for undefined
+    // explicitly.
     assert.ok(data.likes[articleId] !== undefined);
   });
 
