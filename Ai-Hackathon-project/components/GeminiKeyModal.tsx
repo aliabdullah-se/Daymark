@@ -29,6 +29,8 @@ export default function GeminiKeyModal({ isOpen, onClose, onKeySaved }: GeminiKe
   if (!isOpen) return null;
 
   const handleSave = () => {
+    // Saving persists the current draft independently of whether the user has run the optional
+    // connection test.
     saveGeminiApiKey(apiKey);
     setIsSaved(true);
     if (onKeySaved) onKeySaved();
