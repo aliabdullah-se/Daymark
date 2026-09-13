@@ -34,6 +34,7 @@ export default function VerifyOtpPage() {
   }, []);
 
   const handleDigitChange = (index: number, val: string) => {
+    // The empty string passes this check so deleting a digit can clear its controlled input.
     if (!/^\d*$/.test(val)) return;
 
     const newDigits = [...otpDigits];
