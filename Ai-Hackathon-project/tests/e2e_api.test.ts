@@ -180,6 +180,8 @@ describe('Live E2E API Verification Suite', () => {
     const data = await res.json();
     assert.equal(data.success, true);
     assert.ok(data.suggestions, 'AI learning pipeline must produce interest recommendations');
+    // The recommendation list can legitimately be empty when the model has no new interests to
+    // suggest.
     assert.ok(Array.isArray(data.suggestions));
   });
 });
