@@ -76,6 +76,8 @@ export default function ArticleReaderModal({
     };
   }, [onClose]);
 
+  // Keep the early return below the hooks so a change in article availability preserves their
+  // call order.
   if (!article) return null;
 
   const pubDate = new Date(article.publishedAt);
