@@ -56,6 +56,8 @@ export default function OnboardingModal({
 
   const addCustomInterest = (interest: string) => {
     const trimmed = interest.trim();
+    // Fold case for duplicate detection while preserving the reader's capitalization on the
+    // displayed chip.
     if (trimmed && !customInterests.some((i) => i.toLowerCase() === trimmed.toLowerCase())) {
       setCustomInterests([...customInterests, trimmed]);
       setInterestInput('');
