@@ -95,6 +95,8 @@ describe('Live E2E API Verification Suite', () => {
     assert.equal(data.success, true);
     assert.equal(data.user?.email.toLowerCase(), testEmail.toLowerCase());
 
+    // Check the response headers separately because a successful JSON payload alone cannot
+    // establish a browser session.
     const setCookie = res.headers.get('set-cookie');
     assert.ok(setCookie, 'Login must issue session cookie');
   });
