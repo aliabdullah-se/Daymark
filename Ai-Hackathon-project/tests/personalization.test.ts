@@ -132,6 +132,8 @@ describe('Personalization & Self-Training Pipeline (Phase 9 Acceptance)', () => 
       afterWorldStory.relevanceScore > beforeWorldScore,
       `Relevance score after like (${afterWorldStory.relevanceScore}) must exceed initial score (${beforeWorldScore})`
     );
+    // Check the direct bonus separately because learned affinities also contribute to the
+    // overall increase.
     assert.equal(afterWorldStory.scoreBreakdown.feedbackScore, 20, 'Direct liked feedback adds +20 points');
     assert.ok(
       afterWorldStory.scoreBreakdown.topicScore > beforeRanking.find((a) => a.id === 'art-geo-1')!.scoreBreakdown.topicScore,
