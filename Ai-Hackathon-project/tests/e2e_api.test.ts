@@ -17,6 +17,8 @@ describe('Live E2E API Verification Suite', () => {
     assert.ok(Array.isArray(data.articles), 'Articles must be an array');
     assert.ok(data.articles.length > 0, 'Feed must return active news articles');
 
+    // Check the article shape without pinning the headline since the upstream feed changes
+    // between runs.
     const firstArticle = data.articles[0];
     assert.ok(firstArticle.id, 'Article must have unique ID');
     assert.ok(firstArticle.title, 'Article must have title');
