@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
+// These requests reach a running server. Point the suite at a disposable test instance because
+// registration and likes write data.
 const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:3000';
 
 describe('Live E2E API Verification Suite', () => {
