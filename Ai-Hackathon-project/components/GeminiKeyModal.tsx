@@ -53,6 +53,8 @@ export default function GeminiKeyModal({ isOpen, onClose, onKeySaved }: GeminiKe
 
     setTestStatus('testing');
     try {
+      // Test the draft directly against the model endpoint so the reader can check a key
+      // before saving it.
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey.trim()}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
