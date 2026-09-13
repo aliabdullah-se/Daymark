@@ -23,6 +23,8 @@ describe('Authentication & Account Lifecycle (Phase 2)', () => {
     const now = Date.now();
     const diffMinutes = (expiryDate - now) / (1000 * 60);
 
+    // Expiration is measured after the asynchronous write returns, so allow some of the
+    // validity window to have elapsed.
     assert.ok(diffMinutes > 13 && diffMinutes <= 16, 'OTP expiry must be approximately 15 minutes');
   });
 
