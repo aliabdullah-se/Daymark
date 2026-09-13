@@ -74,6 +74,8 @@ export default function NewsChatbot({
 
   useEffect(() => {
     if (isOpen) {
+      // Give the opening panel time to appear before focusing the input and scrolling to the
+      // last message.
       setTimeout(() => {
         inputRef.current?.focus();
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
