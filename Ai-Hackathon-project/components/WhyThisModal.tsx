@@ -26,6 +26,8 @@ export default function WhyThisModal({ article, onClose, preferences }: WhyThisM
       fetchGeminiExplanation(article, preferences)
         .then((res) => {
           setAiAnalysis(res.text);
+          // Use the response flag for attribution because a configured key can still lead to a
+          // fallback explanation.
           setIsAiGenerated(res.isAiGenerated);
         })
         .finally(() => {
