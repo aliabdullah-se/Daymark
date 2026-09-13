@@ -9,6 +9,8 @@ import {
 import { DEMO_JUDGE_USER } from '@/types/news';
 
 describe('Authentication & Account Lifecycle (Phase 2)', () => {
+  // Share one address through the lifecycle and vary it across runs to avoid picking up an
+  // already verified account.
   const testEmail = `test.sub.${Date.now()}@example.com`;
   const testPassword = 'StrongPassword99!';
 
