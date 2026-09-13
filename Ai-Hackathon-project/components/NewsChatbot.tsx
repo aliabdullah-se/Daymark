@@ -92,6 +92,7 @@ export default function NewsChatbot({
 
   const handleSendMessage = async (textToSend?: string) => {
     const query = (textToSend || input).trim();
+    // Ignore an overlapping submission so a second prompt cannot overtake the first reply.
     if (!query || isLoading) return;
 
     const userMsg: ChatMessage = {
