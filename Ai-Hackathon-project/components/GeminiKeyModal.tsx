@@ -38,6 +38,8 @@ export default function GeminiKeyModal({ isOpen, onClose, onKeySaved }: GeminiKe
   };
 
   const handleClear = () => {
+    // Clear the stored key as well as the input so reopening the modal cannot bring back the
+    // previous value.
     saveGeminiApiKey('');
     setApiKey('');
     setIsSaved(true);
