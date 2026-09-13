@@ -53,6 +53,8 @@ export default function NewsChatbot({
   onShowToast,
   onSelectArticle,
 }: NewsChatbotProps) {
+  // The lazy initializer captures the reader's name and greeting time when this chat first
+  // mounts.
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
       id: 'welcome',
