@@ -61,6 +61,8 @@ export default function GeminiKeyModal({ isOpen, onClose, onKeySaved }: GeminiKe
         }),
       });
 
+      // The test checks HTTP success. It does not require a particular phrase in the generated
+      // response.
       if (res.ok) {
         setTestStatus('success');
         setTestMessage('Key verified! Gemini 1.5 Flash is active and ready.');
