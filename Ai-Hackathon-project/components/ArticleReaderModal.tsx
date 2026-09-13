@@ -90,6 +90,8 @@ export default function ArticleReaderModal({
   // Related articles from the same category
   const relatedArticles = allArticles
     .filter((a) => a.id !== article.id && a.category === article.category)
+    // Limit the list after excluding the current story so it cannot consume one of the three
+    // related slots.
     .slice(0, 3);
 
   // Audio Speech for this article
