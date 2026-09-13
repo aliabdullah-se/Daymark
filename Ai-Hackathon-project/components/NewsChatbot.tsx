@@ -126,6 +126,8 @@ export default function NewsChatbot({
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
 
+      // Append to the latest transcript because the user may have cleared the history during
+      // the request.
       setMessages((prev) => [...prev, aiMsg]);
     } catch (err: any) {
       const errorMsg: ChatMessage = {
