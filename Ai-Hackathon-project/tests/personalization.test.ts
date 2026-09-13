@@ -107,6 +107,8 @@ describe('Personalization & Self-Training Pipeline (Phase 9 Acceptance)', () => 
     };
 
     const beforeRanking = rankArticles(articlesCatalog, basePrefs, initialFeedback);
+    // Track the story by its stable ID because the feedback step is expected to move it within
+    // the list.
     const beforeWorldScore = beforeRanking.find((a) => a.id === 'art-geo-1')!.relevanceScore;
 
     // 2. Controlled User Action: User likes the World Geopolitics story ('art-geo-1')
