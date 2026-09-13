@@ -23,6 +23,8 @@ export default function WhyThisModal({ article, onClose, preferences }: WhyThisM
       setAiAnalysis(null);
       setIsAiLoading(true);
 
+      // The explanation depends on the reader's preferences as well as the story, so either
+      // change triggers a fresh request.
       fetchGeminiExplanation(article, preferences)
         .then((res) => {
           setAiAnalysis(res.text);
