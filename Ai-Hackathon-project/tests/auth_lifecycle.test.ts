@@ -38,6 +38,8 @@ describe('Authentication & Account Lifecycle (Phase 2)', () => {
     };
 
     await asyncDbSaveUser(newUser);
+    // Read the record back through the email lookup to exercise persistence beyond the object
+    // passed to save.
     const retrieved = await asyncDbFindUserByEmail(testEmail);
 
     assert.ok(retrieved, 'Saved user must be retrievable from database');
