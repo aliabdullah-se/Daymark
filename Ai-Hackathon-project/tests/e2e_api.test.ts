@@ -56,6 +56,8 @@ describe('Live E2E API Verification Suite', () => {
     assert.equal(res.status, 200);
     const data = await res.json();
     assert.equal(data.success, true);
+    // This test needs an environment that exposes the generated code through one of the two
+    // development response fields.
     const otpCode = data.demoOtpCode || data.devOtpCode;
     assert.ok(otpCode, 'OTP code should be provided in dev/test environment');
     assert.equal(otpCode.length, 6, 'OTP must be 6 digits');
