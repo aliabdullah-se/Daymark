@@ -87,6 +87,7 @@ export default function NewsChatbot({
   }, [isOpen]);
 
   useEffect(() => {
+    // The loading indicator changes the transcript height even when no new reply has arrived.
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isLoading]);
 
