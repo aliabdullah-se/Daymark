@@ -135,6 +135,8 @@ export default function OnboardingModal({
                 value={readerName}
                 onChange={(e) => {
                   setReaderName(e.target.value);
+                  // Automatic title updates apply to any masthead containing DAYMARK,
+                  // including one the reader has customized.
                   if (newspaperTitle === 'DAYMARK' || newspaperTitle.includes('DAYMARK')) {
                     setNewspaperTitle(e.target.value.trim() ? `${e.target.value.trim().toUpperCase()} DAYMARK` : 'DAYMARK');
                   }
