@@ -100,6 +100,8 @@ describe('Live E2E API Verification Suite', () => {
   });
 
   it('POST /api/articles/like records like action and increments like count', async () => {
+    // Keep a stable fallback ID for exercising the likes endpoint independently of live feed
+    // availability.
     const articleId = testArticleId || 'art_sample_test';
     const res = await fetch(`${BASE_URL}/api/articles/like`, {
       method: 'POST',
