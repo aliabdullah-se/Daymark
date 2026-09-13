@@ -158,6 +158,8 @@ describe('Personalization & Self-Training Pipeline (Phase 9 Acceptance)', () => 
     const userBRanking = rankArticles(articlesCatalog, userBPrefs, userBFeedback);
     const worldInB = userBRanking.find((a) => a.id === 'art-geo-1')!;
 
+    // Inspect the feedback component for leakage even when other signals keep the story away
+    // from the top spot.
     assert.equal(worldInB.scoreBreakdown.feedbackScore, 0, 'User B must have 0 feedback score for art-geo-1');
     assert.notEqual(userBRanking[0].id, 'art-geo-1', 'User B top story must remain unpolluted by User A actions');
   });
