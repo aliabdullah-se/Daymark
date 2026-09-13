@@ -71,6 +71,8 @@ describe('Authentication & Account Lifecycle (Phase 2)', () => {
     const firstAttempt = await asyncDbVerifyOtp(testEmail, code);
     assert.equal(firstAttempt.success, true);
 
+    // Reuse the exact code immediately so the second result tests consumption without waiting
+    // for expiry.
     const secondAttempt = await asyncDbVerifyOtp(testEmail, code);
     assert.equal(secondAttempt.success, false, 'Replaying consumed OTP must fail');
   });
