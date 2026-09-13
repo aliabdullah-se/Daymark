@@ -137,6 +137,8 @@ export default function ArticleReaderModal({
     }
   };
 
+  // Use complete class names for each style so the CSS build can discover all three font
+  // choices.
   const headlineFontClass =
     settings.headlineFont === 'sans'
       ? 'font-headline-sans'
