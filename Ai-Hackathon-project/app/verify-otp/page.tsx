@@ -23,6 +23,8 @@ export default function VerifyOtpPage() {
       const params = new URLSearchParams(window.location.search);
       const urlEmail = params.get('email');
       const redir = params.get('redirect');
+      // The email from the verification link takes precedence over an account already cached
+      // in this browser.
       if (urlEmail) {
         setEmail(urlEmail);
       } else {
