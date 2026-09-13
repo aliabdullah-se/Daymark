@@ -195,6 +195,8 @@ export default function NewsChatbot({
       window.speechSynthesis.cancel();
     }
     setSpeakingId(null);
+    // Reuse the welcome ID so the history filter also excludes the reset greeting on the next
+    // request.
     setMessages([
       {
         id: 'welcome',
