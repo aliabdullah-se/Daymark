@@ -15,6 +15,7 @@ describe('Authentication & Account Lifecycle (Phase 2)', () => {
   it('generates a 6-digit numeric OTP with 15-minute validity', async () => {
     const { code, expiresAt } = await asyncDbGenerateOtp(testEmail);
 
+    // Keep the code as text so leading zeros count toward the required six digits.
     assert.equal(typeof code, 'string');
     assert.equal(code.length, 6, 'OTP must be 6 digits');
     assert.match(code, /^\d{6}$/, 'OTP must be purely numeric');
