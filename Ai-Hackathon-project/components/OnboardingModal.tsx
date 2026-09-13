@@ -34,6 +34,8 @@ export default function OnboardingModal({
   onSave,
   isFirstVisit = false,
 }: OnboardingModalProps) {
+  // These fields hold a local draft. The parent receives the combined changes only through the
+  // save callback.
   const [readerName, setReaderName] = useState(preferences.readerName || '');
   const [newspaperTitle, setNewspaperTitle] = useState(preferences.newspaperTitle || 'DAYMARK');
   const [selectedTopics, setSelectedTopics] = useState<NewsTopic[]>(preferences.selectedTopics || ['technology', 'world']);
