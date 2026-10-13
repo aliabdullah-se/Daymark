@@ -137,6 +137,8 @@ describe('Algorithm Ranking Engine (lib/ranking.ts)', () => {
     };
 
     const scored = rankArticles(mockArticles, preferences, feedback);
+    // Compare adjacent scores to catch an inversion anywhere in the ranking while allowing
+    // ties.
     for (let i = 0; i < scored.length - 1; i++) {
       assert.ok(
         scored[i].relevanceScore >= scored[i + 1].relevanceScore,
