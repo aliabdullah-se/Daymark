@@ -103,6 +103,8 @@ describe('Algorithm Ranking Engine (lib/ranking.ts)', () => {
 
     assert.ok(liked);
     assert.ok(disliked);
+    // Assert each weight separately so a change to either magnitude cannot pass just by
+    // preserving the order.
     assert.equal(liked.scoreBreakdown.feedbackScore, 20);
     assert.equal(disliked.scoreBreakdown.feedbackScore, -45);
   });
