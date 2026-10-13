@@ -118,6 +118,8 @@ describe('Algorithm Ranking Engine (lib/ranking.ts)', () => {
       keywordAffinities: {},
     };
 
+    // With skipped items excluded, demoting the skipped article to the bottom would still fail
+    // this check.
     const scored = rankArticles(mockArticles, preferences, feedback, false);
     assert.equal(scored.some((a) => a.id === 'art-business-1'), false);
   });
