@@ -43,6 +43,8 @@ describe('Algorithm Ranking Engine (lib/ranking.ts)', () => {
       selectedTopics: ['technology'],
       customInterests: [],
     };
+    // Empty feedback removes any learned preference that could mask the effect of selecting a
+    // topic.
     const feedback: UserFeedback = {
       likedArticleIds: [],
       dislikedArticleIds: [],
