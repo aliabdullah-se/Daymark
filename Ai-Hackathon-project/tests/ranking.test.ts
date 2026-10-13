@@ -83,6 +83,8 @@ describe('Algorithm Ranking Engine (lib/ranking.ts)', () => {
 
     assert.ok(techStory);
     assert.ok(techStory.scoreBreakdown.keywordScore >= 16, 'Exact phrase match adds >= 16 keyword points');
+    // Preserve the matched phrase for the reader-facing explanation as well as checking its
+    // contribution to the score.
     assert.ok(techStory.matchedKeywords.includes('Quantum Computing'));
   });
 
