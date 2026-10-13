@@ -24,6 +24,8 @@ describe('RSS Ingestion & Editorial Enhancement Pipeline (lib/rss.ts)', () => {
 
     assert.equal(articles.length, 1);
     const item = articles[0];
+    // The article title should contain the inner text without the surrounding CDATA
+    // delimiters.
     assert.equal(item.title, 'AI Breakthrough Promises Faster Chip Simulations');
     assert.equal(item.category, 'technology');
     assert.equal(item.source.name, 'BBC News');
