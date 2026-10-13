@@ -20,6 +20,8 @@ describe('RSS Ingestion & Editorial Enhancement Pipeline (lib/rss.ts)', () => {
       </channel>
     </rss>`;
 
+    // Supply source and desk separately to test the metadata added by the feed adapter
+    // alongside the parsed XML.
     const articles = parseRssFeed(sampleXml, 'BBC News', 'technology');
 
     assert.equal(articles.length, 1);
