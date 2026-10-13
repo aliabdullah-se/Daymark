@@ -78,6 +78,8 @@ describe('Personalization & Self-Training Pipeline (Phase 9 Acceptance)', () => 
       keywordAffinities: {},
     };
 
+    // Both readers see the same candidate pool, so different lead stories reflect the inputs
+    // to personalization.
     const rankedA = rankArticles(articlesCatalog, userAPrefs, userAFeedback);
     const rankedB = rankArticles(articlesCatalog, userBPrefs, userBFeedback);
 
