@@ -38,6 +38,8 @@ describe('RSS Ingestion & Editorial Enhancement Pipeline (lib/rss.ts)', () => {
   });
 
   it('upgrades New York Times editorial thumbnails to crystal-clear 3:2 landscape photos', () => {
+    // This fixture provides the image through media:content, covering a different RSS element
+    // from the BBC sample.
     const sampleNytXml = `<?xml version="1.0" encoding="UTF-8"?>
     <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
       <channel>
