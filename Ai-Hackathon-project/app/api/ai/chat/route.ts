@@ -24,7 +24,8 @@ export async function POST(req: NextRequest) {
     const lastUserMessage = messages[messages.length - 1]?.content || '';
     const apiKey = (clientApiKey || process.env.GEMINI_API_KEY || '').trim();
 
-    // Prepare articles context digest
+    // Story numbers follow the supplied article order and restart at one
+    // for each request. Only the first fifteen entries reach this digest.
     const articlesContext = articles
       .slice(0, 15)
       .map(
