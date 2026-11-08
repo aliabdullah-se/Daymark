@@ -23,6 +23,8 @@ export async function POST(req: NextRequest) {
         let userPrompt = '';
 
         if (action === 'synthesize_takeaways') {
+          // The caller determines which stories lead the edition. This step
+          // takes the first five in order without running the ranking pass again.
           const articlesSummary = articles
             .slice(0, 5)
             .map((a, i) => `[Story ${i + 1}] (${a.category}) ${a.title}: ${a.description}`)
