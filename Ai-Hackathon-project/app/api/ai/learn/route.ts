@@ -117,6 +117,8 @@ export async function POST(req: NextRequest) {
     // 1. Handle user accepting a suggested interest
     if (type === 'accept' && topic) {
       dbAcceptSuggestedInterest(userId, topic);
+      // Read the list after recording the choice so the response reflects
+      // the change without requiring a second request from the reader.
       const suggestions = dbGetSuggestedInterests(userId);
       return NextResponse.json({
         success: true,
