@@ -17,6 +17,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // The caller may omit isLiked to request a toggle. Only the stored
+    // result tells us whether that action ended with a like.
     const result = await asyncDbLikeArticle(articleId, userEmail, isLiked, articleTitle);
 
     // If upvoted, log interaction
