@@ -34,6 +34,8 @@ export async function connectMongo(): Promise<typeof mongoose | null> {
   // Concurrent callers await the same connection attempt while the client starts.
   if (!cached.promise) {
     const opts: mongoose.ConnectOptions = {
+      // The five-second limit bounds server selection. It does not impose
+      // a five-second deadline on subsequent database queries.
       bufferCommands: false,
       serverSelectionTimeoutMS: 5000,
     };
