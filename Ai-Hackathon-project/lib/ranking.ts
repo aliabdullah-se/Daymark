@@ -60,7 +60,8 @@ export function rankArticles(
         const cleanInterest = interest.trim().toLowerCase();
         if (!cleanInterest) continue;
 
-        // Exact phrase match
+        // An exact phrase also contains its individual tokens. Evaluate the
+        // fallback only on a miss so one interest cannot earn both awards.
         if (textToSearch.includes(cleanInterest)) {
           keywordScore += 16;
           matchedKeywords.push(interest);
