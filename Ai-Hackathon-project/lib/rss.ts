@@ -51,6 +51,8 @@ const parser = new XMLParser({
 
 function stripHtml(html: string): string {
   if (!html) return '';
+  // Unwrap CDATA before removing tags so its text survives. Decode
+  // escaped angle brackets later to preserve them as literal characters.
   return html
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
     .replace(/<[^>]*>/g, '')
