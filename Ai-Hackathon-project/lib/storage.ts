@@ -70,6 +70,8 @@ export function getStoredUsers(): UserAccount[] {
       parsed.push(DEMO_JUDGE_USER);
       mutated = true;
     }
+    // Renaming old editions and seeding the demo reader share one write.
+    // Subsequent reads skip storage updates once both changes are in place.
     if (mutated) {
       localStorage.setItem(USERS_KEY, JSON.stringify(parsed));
     }
