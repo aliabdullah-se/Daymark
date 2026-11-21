@@ -31,6 +31,8 @@ export function middleware(request: NextRequest) {
   if (isProtectedRoute && !token && !isOtpVerified && !isDemo) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
+    // Only deeper pages need an explicit return path. The home page
+    // uses the default destination after login.
     if (pathname !== '/') {
       loginUrl.searchParams.set('redirect', pathname);
     }
