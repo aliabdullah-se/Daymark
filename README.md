@@ -45,7 +45,7 @@ The production server is **currently active and running** locally at:
 Daymark reimagines the morning newspaper as a quiet, thoughtful, and beautifully typeset daily broadsheet inspired by modern editorial publications like *Tide* and *The Atlantic*:
 - **Warm Ivory Palette**: Ivory `#F7F5EF`, Charcoal `#20211F`, and Forest Green `#496653`.
 - **Live Parallel RSS Feeds**: Real-time verified articles from BBC News, The New York Times, Ars Technica, and NPR News (100% zero hallucination, zero API key cost).
-- **Explainable Ranking Engine**: Transparent 0–99% personal relevance scoring with a breakdown modal ("Why this?").
+- **Explainable Ranking Engine**: Transparent 0–99% personal relevance scoring with a breakdown modal ("Why this?") to reduce api cost.
 - **1-Click Audio Dispatch**: Browser-native Web Speech API morning briefing. our standalone project
 - **Morning Editions Archive & Broadsheet Print**: Save past editions to `localStorage` and print or export to PDF with `@media print`.
 
