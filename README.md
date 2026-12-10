@@ -46,7 +46,7 @@ Daymark reimagines the morning newspaper as a quiet, thoughtful, and beautifully
 - **Warm Ivory Palette**: Ivory `#F7F5EF`, Charcoal `#20211F`, and Forest Green `#496653`.
 - **Live Parallel RSS Feeds**: Real-time verified articles from BBC News, The New York Times, Ars Technica, and NPR News (100% zero hallucination, zero API key cost).
 - **Explainable Ranking Engine**: Transparent 0–99% personal relevance scoring with a breakdown modal ("Why this?").
-- **1-Click Audio Dispatch**: Browser-native Web Speech API morning briefing.
+- **1-Click Audio Dispatch**: Browser-native Web Speech API morning briefing. our standalone project
 - **Morning Editions Archive & Broadsheet Print**: Save past editions to `localStorage` and print or export to PDF with `@media print`.
 
 For full documentation and architecture details, see [Ai-Hackathon-project/README.md](file:///d:/Git-Hub%20Repo/Ai-Hackathon-project/README.md).
