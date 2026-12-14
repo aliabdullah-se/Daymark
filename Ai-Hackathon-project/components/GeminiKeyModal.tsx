@@ -18,6 +18,7 @@ export default function GeminiKeyModal({ isOpen, onClose, onKeySaved }: GeminiKe
 
   useEffect(() => {
     if (isOpen) {
+      // Restore the persisted value when reopening so an abandoned draft is discarded.
       const existing = getGeminiApiKey();
       setApiKey(existing);
       setIsSaved(false);
