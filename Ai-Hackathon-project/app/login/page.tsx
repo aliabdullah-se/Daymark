@@ -96,6 +96,7 @@ export default function LoginPage() {
         saveStoredUser(data.user);
         setCurrentUser(data.user);
 
+        // Update the account identity while retaining saved topics and reading preferences.
         const currentPrefs = getStoredPreferences();
         saveStoredPreferences({
           ...currentPrefs,
