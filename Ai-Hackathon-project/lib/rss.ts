@@ -209,6 +209,7 @@ export function parseRssFeed(
 ): Article[] {
   const parsed = parser.parse(xmlText);
 
+  // RSS items and Atom entries can both arrive as single objects or arrays.
   let rawItems: any[] = [];
   if (parsed.rss && parsed.rss.channel && parsed.rss.channel.item) {
     rawItems = Array.isArray(parsed.rss.channel.item) ? parsed.rss.channel.item : [parsed.rss.channel.item];
@@ -240,6 +241,8 @@ export function parseRssFeed(
       link = alt ? alt['@_href'] : item.link[0]?.['@_href'] || '';
     }
 
+
+    // Downstream article cards need a headline and a link to the source.
     if (!title || !link) continue;
 
     const publishedAt = item.pubDate || item.published || item.updated || new Date().toISOString();
