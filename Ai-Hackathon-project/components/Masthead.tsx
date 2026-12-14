@@ -114,6 +114,7 @@ export default function Masthead({
 
   const handleOpenSettings = onOpenSettings || openSettings;
 
+  // Normal desk navigation resumes the full edition when Bookmarks is active.
   const handleNavHome = () => {
     if (showBookmarksOnly && onToggleBookmarks) {
       onToggleBookmarks();
