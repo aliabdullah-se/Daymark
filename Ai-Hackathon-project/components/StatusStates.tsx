@@ -47,6 +47,7 @@ interface EmptyStateProps {
   onOpenPreferences: () => void;
 }
 
+// A successful edition can be empty after filters. Offer ways to broaden the selection.
 export function EmptyState({ onResetFilters, onOpenPreferences }: EmptyStateProps) {
   return (
     <div className="max-w-md mx-auto my-16 p-8 text-center bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg shadow-xs no-print">
