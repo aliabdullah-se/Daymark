@@ -70,6 +70,7 @@ export default function PrintPreviewModal({
             </span>
             <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
               {availableMagazines.map((mag) => {
+                // The parent supplies the active magazine because it owns the edition being printed.
                 const isActive = activeMagazineId === mag.id;
                 return (
                   <button
