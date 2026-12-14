@@ -22,6 +22,7 @@ export async function GET(request: NextRequest) {
     const articleIds = rawArticles.map((a) => a.id);
     const likesMap = await asyncDbGetArticleLikes(articleIds);
 
+    // Preserve a recorded count of zero and use the default only for missing counts.
     const articles = rawArticles.map((a) => ({
       ...a,
       likesCount: likesMap[a.id] !== undefined ? likesMap[a.id] : 18,
