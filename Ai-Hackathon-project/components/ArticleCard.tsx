@@ -34,6 +34,7 @@ export default function ArticleCard({
 }: ArticleCardProps) {
   const { settings } = useSettings();
 
+  // Format the source publication timestamp once for whichever card variant renders.
   const pubDate = new Date(article.publishedAt);
   const formattedDate = pubDate.toLocaleDateString('en-US', {
     month: 'short',
