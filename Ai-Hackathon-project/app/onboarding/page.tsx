@@ -102,6 +102,7 @@ export default function OnboardingPage() {
 
     saveStoredPreferences(updated);
 
+    // Record the initial preferences in the learning timeline alongside later feedback.
     addLearningSignal({
       type: 'calibrate',
       articleTitle: `Editorial Calibration: ${selectedTopics.length} Focus Topics, ${customInterests.length} Lenses`,
