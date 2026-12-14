@@ -122,6 +122,7 @@ Guidelines:
         .split(/\s+/)
         .filter((w: string) => w.length > 3);
 
+      // Keep every story eligible when the question contains no usable search terms.
       if (keywords.length === 0) return true;
       return keywords.some(
         (kw: string) =>
