@@ -5,6 +5,7 @@ export type HeadlineFont = 'serif' | 'sans' | 'classic';
 export type ReadingWidth = 'narrow' | 'standard' | 'wide';
 export type ArticleLayout = 'single' | 'two' | 'three';
 
+// Keep the selected theme mode so the provider can resolve system mode against the current OS setting.
 export interface AppearanceSettings {
   theme: ThemeMode;
   accent: AccentColor;
