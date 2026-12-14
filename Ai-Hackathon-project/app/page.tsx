@@ -276,6 +276,7 @@ export default function DaymarkBroadsheetPage() {
     const ranked = rankArticles(sourceList, preferences, feedback, false);
 
     // Filter by topic if active
+    // Apply topic, search, and bookmark filters to the same list without reshuffling its rank order.
     let filtered = ranked;
     if (selectedTopicFilter !== 'all') {
       filtered = filtered.filter((a) => a.category === selectedTopicFilter);
