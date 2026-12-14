@@ -19,6 +19,7 @@ export default function WhyThisModal({ article, onClose, preferences }: WhyThisM
 
   useEffect(() => {
     if (article) {
+      // Clear the last explanation before requesting one for the current story and preferences.
       setAiAnalysis(null);
       setIsAiLoading(true);
 
