@@ -58,6 +58,7 @@ describe('Algorithm Ranking Engine (lib/ranking.ts)', () => {
 
     assert.ok(techStory, 'Tech story should be present');
     assert.ok(worldStory, 'World story should be present');
+    // Use the topic component to isolate the selected-desk weight from recency scoring.
     assert.equal(techStory.scoreBreakdown.topicScore, 20, 'Selected topic receives 20 base points');
     assert.equal(worldStory.scoreBreakdown.topicScore, 5, 'Unselected topic receives 5 base points');
   });
