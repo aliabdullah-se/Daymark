@@ -10,6 +10,7 @@ interface SectionBlockProps {
   title: string;
   sectionCode?: string;
   articles: ScoredArticle[];
+  // The print action can use the full desk even when the page shows only a preview.
   allArticles?: ScoredArticle[];
   onLike: (article: ScoredArticle) => void;
   onDislike: (article: ScoredArticle) => void;
