@@ -403,6 +403,7 @@ export function saveCurrentEdition(edition: SavedEdition): void {
   try {
     const existing = getStoredEditions();
     const filtered = existing.filter((e) => e.id !== edition.id);
+    // Keep the current save first and cap the browser archive at 30 editions.
     const updated = [edition, ...filtered].slice(0, 30);
     localStorage.setItem(EDITIONS_KEY, JSON.stringify(updated));
   } catch (e) {
