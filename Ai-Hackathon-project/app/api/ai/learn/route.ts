@@ -223,6 +223,7 @@ Rules:
           (p) => !customInterests.some((ci: string) => ci.toLowerCase() === p.topic.toLowerCase())
         );
 
+        // Prefer new interests and reuse the category pool if the reader already has them all.
         generatedSuggestions = (available.length > 0 ? available : pool).slice(0, 2).map((item, idx) => ({
           id: `sug_graph_${Date.now()}_${idx}`,
           topic: item.topic,
