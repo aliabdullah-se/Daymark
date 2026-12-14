@@ -45,6 +45,7 @@ export default function OnboardingModal({
 
   const toggleTopic = (topic: NewsTopic) => {
     if (selectedTopics.includes(topic)) {
+      // Keep one desk selected so the saved edition always has a topic.
       if (selectedTopics.length > 1) {
         setSelectedTopics(selectedTopics.filter((t) => t !== topic));
       }
