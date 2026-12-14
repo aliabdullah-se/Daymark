@@ -11,6 +11,7 @@ interface SavedEditionsDrawerProps {
   onSelectEdition: (edition: SavedEdition) => void;
   onDeleteEdition: (id: string) => void;
   onSaveCurrent: () => void;
+  // Points to the archived issue currently loaded in the reader. An empty value means live news.
   activeEditionId?: string | null;
   onResetToLive: () => void;
   onPrintEdition?: (edition: SavedEdition) => void;
