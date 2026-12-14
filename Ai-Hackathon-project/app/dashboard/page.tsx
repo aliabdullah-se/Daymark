@@ -56,6 +56,7 @@ export default function DashboardPage() {
     const prefs = getStoredPreferences();
     const editions = getStoredEditions();
 
+    // Prefer account details when available and use local settings as the fallback.
     if (user?.name || prefs.readerName) {
       setUserName(user?.name || prefs.readerName);
     }
