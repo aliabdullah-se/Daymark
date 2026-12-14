@@ -59,6 +59,7 @@ export default function ArchivePage() {
       setSelectedEdition(ed);
       const originalTitle = document.title;
       document.title = `DAYMARK - ${ed.title || userTitle} - ${ed.dateStr}`;
+      // Let React render the selected archived issue before the browser starts printing.
       setTimeout(() => {
         window.print();
         setTimeout(() => {
