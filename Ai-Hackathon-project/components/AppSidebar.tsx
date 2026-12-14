@@ -54,6 +54,7 @@ export default function AppSidebar({
   const [savedCount, setSavedCount] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Route changes pick up browser-stored profile and bookmark updates made on other pages.
   useEffect(() => {
     const currentUser = getCurrentUser();
     const prefs = getStoredPreferences();
