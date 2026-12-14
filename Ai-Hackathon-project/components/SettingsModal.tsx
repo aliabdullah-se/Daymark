@@ -113,6 +113,7 @@ export default function SettingsModal({
 
   if (!isOpen) return null;
 
+  // Commit the draft fields together when the reader applies editorial settings.
   const handleSaveEditorial = () => {
     handleSavePref({
       ...preferences,
