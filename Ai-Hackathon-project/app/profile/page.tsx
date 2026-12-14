@@ -76,6 +76,7 @@ export default function ProfileLearningPage() {
   }, []);
 
   const handleAcceptSuggestion = async (topic: string, category: NewsTopic | string = 'technology') => {
+    // Apply the accepted interest in the browser before syncing the suggestion on the server.
     const current = preferences.customInterests || [];
     if (!current.includes(topic)) {
       const updatedPrefs = { ...preferences, customInterests: [...current, topic] };
