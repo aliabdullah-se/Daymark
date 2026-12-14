@@ -26,6 +26,7 @@ export default function StickyAudioPlayer({
 }: StickyAudioPlayerProps) {
   if (!isOpen) return null;
 
+  // Cycle through the three supported speeds and wrap back to normal playback.
   const cycleSpeed = () => {
     if (!onChangeRate) return;
     if (playbackRate === 1.0) onChangeRate(1.25);
