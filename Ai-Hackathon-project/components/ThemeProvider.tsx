@@ -78,6 +78,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       if (e.key === 'daymark_appearance_settings' && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
+          // Keep existing defaults for fields omitted by an older saved settings object.
           setSettings((prev) => ({ ...prev, ...parsed }));
         } catch {
           // ignore parsing error
