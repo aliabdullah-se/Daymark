@@ -9,6 +9,8 @@ export function getGeminiApiKey(): string {
 
 export function saveGeminiApiKey(key: string): void {
   if (typeof window === 'undefined') return;
+
+  // Treat an empty or whitespace-only entry as a request to clear the saved browser key.
   const clean = key.trim();
   if (clean) {
     localStorage.setItem(GEMINI_KEY_STORAGE, clean);
