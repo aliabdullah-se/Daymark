@@ -81,6 +81,8 @@ export function rankArticles(
           keywordScore += aff * 3;
         }
       }
+
+      // Apply the cap after combining explicit interests with feedback-driven keyword affinity.
       keywordScore = Math.min(Math.max(keywordScore, 0), 35);
       if (matchedKeywords.length > 0) {
         reasons.push(`Matches interest: "${matchedKeywords.slice(0, 2).join('", "')}"`);
