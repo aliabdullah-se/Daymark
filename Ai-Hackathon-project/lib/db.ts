@@ -103,6 +103,7 @@ export function readDb(): DaymarkDatabaseSchema {
   try {
     const raw = fs.readFileSync(DB_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
+    // Local database files can predate newer collections. Fill omitted fields with their defaults.
     return {
       users: parsed.users || INITIAL_DB.users,
       interactions: parsed.interactions || [],
