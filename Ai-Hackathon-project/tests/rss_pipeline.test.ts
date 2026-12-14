@@ -4,6 +4,7 @@ import { parseRssFeed } from '@/lib/rss';
 
 describe('RSS Ingestion & Editorial Enhancement Pipeline (lib/rss.ts)', () => {
   it('parses XML feed items and maps into normalized Article entities', async () => {
+    // A single item covers the parser shape that needs wrapping into a list.
     const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
     <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
       <channel>
