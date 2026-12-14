@@ -85,6 +85,7 @@ export async function sendVerificationEmail(
         from,
         to: toEmail,
         subject: `Your DAYMARK Verification Code: ${verificationCode}`,
+        // Keep the verification code readable in mail clients that display plain text.
         text: `Your DAYMARK verification code is: ${verificationCode}. It expires in 15 minutes.`,
         html: htmlContent,
       });
