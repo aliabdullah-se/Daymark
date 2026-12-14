@@ -101,6 +101,7 @@ export interface SavedEdition {
   leadHeadline: string;
   articlesCount: number;
   articles: Article[];
+  // Capture the reader settings used when the issue was saved for historical context.
   preferencesSnapshot: UserPreferences;
   takeaways?: string[];
   editionNumber?: string;
