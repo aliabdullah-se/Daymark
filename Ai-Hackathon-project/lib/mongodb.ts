@@ -31,6 +31,7 @@ export async function connectMongo(): Promise<typeof mongoose | null> {
     return cached.conn;
   }
 
+  // Concurrent callers await the same connection attempt while the client starts.
   if (!cached.promise) {
     const opts: mongoose.ConnectOptions = {
       bufferCommands: false,
@@ -42,6 +43,7 @@ export async function connectMongo(): Promise<typeof mongoose | null> {
       return m;
     }).catch((err) => {
       console.warn('MongoDB connection attempt failed:', err.message);
+      // Clear the cached attempt so a later request can retry.
       cached.promise = null;
       return null as any;
     });
