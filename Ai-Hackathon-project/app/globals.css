@@ -272,7 +272,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Broadsheet Print Engine - Strict White/Black Independence */
+/* Print the broadsheet in black and white independently of the reader's screen theme. */
 @media print {
   @page {
     margin: 1.2cm;
@@ -306,7 +306,7 @@ body {
     display: none !important;
   }
 
-  /* Ensure headline buttons in article cards print cleanly as typography */
+  /* Preserve readable headlines when the interactive controls are hidden. */
   h1 button, h2 button, h3 button, h4 button, [class*="headline"] button {
     display: inline !important;
     padding: 0 !important;
@@ -322,7 +322,7 @@ body {
     cursor: default !important;
   }
 
-  /* Allow specific print modals if needed or keep hidden */
+  /* Reveal elements reserved for the printed edition. */
   .print-only {
     display: block !important;
   }
