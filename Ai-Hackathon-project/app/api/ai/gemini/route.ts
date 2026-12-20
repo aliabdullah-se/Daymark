@@ -151,8 +151,9 @@ Provide an editorial explanation of why this story matters to them.`;
       }
     }
 
-    // 2. High-Fidelity Broadsheet Intelligence Fallback (Ensures app NEVER breaks)
+    // Produce a local response when the provider path does not return a result.
     if (action === 'synthesize_takeaways') {
+      // Keep the takeaways response shape using excerpts from the first three supplied stories.
       const fallbackTakeaways = articles.slice(0, 3).map((art, idx) => ({
         number: idx + 1,
         title: art.title,
