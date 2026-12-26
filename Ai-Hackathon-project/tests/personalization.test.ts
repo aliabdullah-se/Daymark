@@ -123,6 +123,7 @@ describe('Personalization & Self-Training Pipeline (Phase 9 Acceptance)', () => 
     };
 
     // 3. Post-Feedback State: Re-rank using identical articles catalogue
+    // Reuse the catalog and preferences to isolate the effect of feedback on the score.
     const afterRanking = rankArticles(articlesCatalog, basePrefs, updatedFeedback);
     const afterWorldStory = afterRanking.find((a) => a.id === 'art-geo-1')!;
 
