@@ -25,7 +25,7 @@ export default function NotFound() {
           The requested edition or section does not exist in our morning editorial wire or may have been archived.
         </p>
 
-        {/* Working Destination Links */}
+        {/* Link to the live edition and dashboard as recovery routes from a missing page. */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 font-sans text-xs">
           <Link
             href="/"
