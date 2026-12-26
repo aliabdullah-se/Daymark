@@ -41,6 +41,7 @@ export default function SignupPage() {
     e.preventDefault();
     setError(null);
 
+    // Default the display fields and normalize the email before assembling the request.
     const cleanName = fullName.trim() || 'Subscriber';
     const cleanEmail = email.trim().toLowerCase();
     const cleanTitle = paperTitle.trim() || 'DAYMARK';
