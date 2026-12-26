@@ -24,6 +24,7 @@ const UserSchema = new Schema<IUser>(
     isVerified: { type: Boolean, default: false },
     otpCode: { type: String, default: null },
     otpExpiresAt: { type: Date, default: null },
+    // Keep reader preferences as a flexible object so stored records can carry different preference fields.
     preferences: { type: Schema.Types.Mixed, default: {} },
   },
   {
