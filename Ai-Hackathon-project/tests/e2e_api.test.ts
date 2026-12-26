@@ -23,6 +23,8 @@ describe('Live E2E API Verification Suite', () => {
     assert.ok(firstArticle.category, 'Article must have category');
     assert.ok(firstArticle.url, 'Article must have link URL');
 
+
+    // Reuse an ID returned by this feed for the later article-like checks.
     testArticleId = firstArticle.id;
   });
 
