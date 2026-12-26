@@ -54,6 +54,7 @@ export default function VerifyOtpPage() {
 
   const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
+    // Sanitized digits fill the boxes from left to right, up to the six-digit limit.
     const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
     if (!pasted) return;
 
