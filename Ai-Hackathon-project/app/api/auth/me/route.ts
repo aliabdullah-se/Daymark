@@ -6,6 +6,7 @@ export async function GET(req: NextRequest) {
     const token = req.cookies.get('daymark_token')?.value;
     const isOtpVerified = req.cookies.get('daymark_otp_verified')?.value === 'true';
 
+    // A signed-out reader gets ordinary session state with both flags set to false.
     if (!token) {
       return NextResponse.json({ authenticated: false, isVerified: false }, { status: 200 });
     }
