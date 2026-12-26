@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'DAYMARK Editorial Board' }],
 };
 
+// Wrap each route in the same theme provider so appearance settings apply across the app.
 export default function RootLayout({
   children,
 }: {
