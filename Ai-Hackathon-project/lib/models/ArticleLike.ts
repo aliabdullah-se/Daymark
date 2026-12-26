@@ -9,6 +9,7 @@ export interface IArticleLike extends Document {
 
 const ArticleLikeSchema = new Schema<IArticleLike>(
   {
+    // One record per article holds the aggregate count and the readers who liked it.
     articleId: { type: String, required: true, unique: true, index: true },
     likesCount: { type: Number, default: 0 },
     likedUserEmails: { type: [String], default: [] },
