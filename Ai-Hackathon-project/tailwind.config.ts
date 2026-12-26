@@ -6,6 +6,7 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  // ThemeProvider toggles the root dark class from the reader's active appearance settings.
   darkMode: "class",
   theme: {
     extend: {
