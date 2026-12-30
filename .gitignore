@@ -1,0 +1,38 @@
+# Local executables and desktop files
+*.[eE][xX][eE]
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
+*.lnk
+
+# Editor state and temporary files
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+.idea/workspace.xml
+.vs/
+*.suo
+*.user
+
+# Local dependencies, configuration and builds
+node_modules/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+.vercel/
+/dist/
+/build/
+coverage/
+npm-debug.log*
+yarn-error.log*
+.cache/
+
+# Project-specific local output
+.next/
+*.tsbuildinfo
+/Git-Hub Repo.txt
+/Ai-Hackathon-project/Ai-Hackathon-project.txt
