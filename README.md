@@ -1,6 +1,10 @@
 # Daymark
 
+![Collect · Read RSS feeds  /  Rank · Score each story  /  Publish · Build an edition](.github/images/guide.svg)
+
 Daymark is a personalized morning broadsheet built for the NaSCon ’26 AI Challenge. It gathers news from RSS feeds, ranks stories against reader preferences, and explains the main factors behind each match.
+
+[Open Daymark](https://ai-hackathon-project-nine.vercel.app/) · [Application guide](Ai-Hackathon-project/README.md) · [Architecture](Ai-Hackathon-project/docs/architecture.md)
 
 ## Quick start
 
@@ -19,6 +23,12 @@ Open [http://localhost:3000](http://localhost:3000) after the server starts. Use
 - **Explainable ranking.** See how topics, interests, freshness, reading pace, and feedback contribute to a story’s score.
 - **Audio briefing.** Listen to a summary using browser speech synthesis.
 - **Edition archive and print.** Save snapshots in the browser and print the broadsheet or export it as a PDF.
+
+## What changes the front page?
+
+The [RSS reader](Ai-Hackathon-project/lib/rss.ts) supplies articles to the [ranking function](Ai-Hackathon-project/lib/ranking.ts). Each scored article carries a reason, matched keywords and a breakdown of topic, keyword, recency, pace and feedback scores. Open **Why this?** on a story to compare the explanation with your selections.
+
+Saved editions and reading preferences use [browser storage](Ai-Hackathon-project/lib/storage.ts). Accounts use MongoDB or a [local JSON fallback](Ai-Hackathon-project/lib/db.ts). The fallback creates its file on demand. See the [environment example](Ai-Hackathon-project/.env.example) for optional integrations. Use disposable accounts for demos.
 
 ## Follow a story through Daymark
 
