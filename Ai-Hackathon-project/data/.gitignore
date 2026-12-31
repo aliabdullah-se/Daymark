@@ -1,0 +1,2 @@
+# Daymark creates its fallback store on first use.
+/daymark_db.json
