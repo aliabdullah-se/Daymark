@@ -6,6 +6,12 @@ Daymark is a personalized morning broadsheet built for the NaSCon ’26 AI Chall
 
 [Open Daymark](https://ai-hackathon-project-nine.vercel.app/) · [Application guide](Ai-Hackathon-project/README.md) · [Architecture](Ai-Hackathon-project/docs/architecture.md)
 
+The live site opens on a sign-in page. To look around without an account, choose **Quick Demo Access** or open the [demo edition](https://ai-hackathon-project-nine.vercel.app/?demo=reader).
+
+<img src=".github/images/personalize.png" alt="Daymark personalization form with topic cards, priority keywords and three reading paces" width="620">
+
+New readers pick topics, priority keywords and a reading pace. The ranking uses those choices to order the front page.
+
 ## Quick start
 
 Use Node.js **20.19 or later** and npm. From the repository root, install the locked app dependencies and start the development server.
