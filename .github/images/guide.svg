@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="142" viewBox="0 0 1000 142" role="img" aria-labelledby="title">
+<title id="title">Collect · Read RSS feeds  /  Rank · Score each story  /  Publish · Build an edition</title>
+<rect width="1000" height="142" rx="16" fill="#102b31"/>
+<path d="M32 1H968" stroke="#ffc989" stroke-width="2" opacity=".7"/>
+<g transform="translate(34 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#ffc989" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M3 4A17 17 0 0 1 20 21M3 10A11 11 0 0 1 14 21M7 19A2 2 0 1 1 3 19A2 2 0 1 1 7 19" fill="none" stroke="#ffc989" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Collect</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Read RSS feeds</text></g>
+<path d="M287 71H304M297 64L304 71L297 78" fill="none" stroke="#ffc989" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(362 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#ffc989" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M4 20V13H7V20ZM11 20V8H14V20ZM18 20V3H21V20Z" fill="none" stroke="#ffc989" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Rank</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Score each story</text></g>
+<path d="M287 71H304M297 64L304 71L297 78" fill="none" stroke="#ffc989" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(690 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#ffc989" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M2 4H18V18Q18 21 21 21H5Q2 21 2 18ZM21 21Q22 21 22 18V8H18M6 8H14M6 12H9V16H6ZM12 12H14M12 16H14" fill="none" stroke="#ffc989" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Publish</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Build an edition</text></g>
+</g>
+</svg>
