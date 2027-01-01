@@ -132,6 +132,8 @@ function extractImage(item: any): string | undefined {
   // 3. Check enclosure
   if (!foundUrl) {
     const enclosure = item.enclosure;
+    // An RSS enclosure can contain audio or video. Only image media types qualify as a story
+    // thumbnail.
     if (enclosure && enclosure['@_url'] && enclosure['@_type']?.startsWith('image/')) {
       foundUrl = enclosure['@_url'];
     }
