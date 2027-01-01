@@ -62,6 +62,8 @@ function stripHtml(html: string): string {
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, ' ')
+    // Collapse whitespace after decoding entities so adjacent nonbreaking spaces become one
+    // separator.
     .replace(/\s+/g, ' ')
     .trim();
 }
