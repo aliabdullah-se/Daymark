@@ -104,6 +104,8 @@ function extractImage(item: any): string | undefined {
   if (Array.isArray(mediaContent)) {
     // Sort by largest width first to pick highest quality
     const sorted = [...mediaContent].sort((a, b) => {
+      // Width attributes arrive as strings. Numeric comparison keeps a 1024-pixel image ahead
+      // of a 900-pixel one.
       const wa = parseInt(a['@_width'] || '0', 10);
       const wb = parseInt(b['@_width'] || '0', 10);
       return wb - wa;
