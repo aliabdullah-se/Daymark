@@ -149,6 +149,7 @@ function extractImage(item: any): string | undefined {
   }
 
   if (foundUrl) {
+    // Apply the same resolution adjustments regardless of which feed field supplied the URL.
     return upgradeImageUrl(foundUrl);
   }
 
