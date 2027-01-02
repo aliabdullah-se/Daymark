@@ -144,6 +144,8 @@ export default function SettingsModal({
 
   const addKeyword = () => {
     const trimmed = newKeywordInput.trim();
+    // Compare trimmed keywords without regard to case and preserve the first spelling the
+    // reader chose.
     if (trimmed && !customInterests.some((k) => k.toLowerCase() === trimmed.toLowerCase())) {
       const next = [...customInterests, trimmed];
       setCustomInterests(next);
