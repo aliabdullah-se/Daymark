@@ -92,6 +92,8 @@ export default function LoginPage() {
 
       const data = await res.json();
 
+      // A success flag alone cannot populate the session. Wait for a user record before
+      // updating either client store.
       if (data.success && data.user) {
         saveStoredUser(data.user);
         setCurrentUser(data.user);
