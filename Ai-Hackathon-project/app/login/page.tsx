@@ -71,6 +71,7 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
+    // Normalize email for lookup while preserving every password character in the request.
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail) {
       setError('Please provide your subscriber email address.');
