@@ -91,6 +91,8 @@ export async function fetchGeminiExplanation(
       isAiGenerated: !!data.isAiGenerated,
     };
   } catch (err) {
+    // A failed explanation still yields displayable text, with the attribution flag cleared
+    // for this local fallback.
     return {
       text: `Selected based on high relevance to your chosen ${article.category} desk.`,
       isAiGenerated: false,
