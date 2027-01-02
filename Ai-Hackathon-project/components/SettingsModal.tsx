@@ -87,6 +87,8 @@ export default function SettingsModal({
   React.useEffect(() => {
     if (isOpen) {
       setApiKey(getGeminiApiKey());
+      // Reopening the dialog discards the previous key's verification result even if the
+      // stored key has since changed.
       setKeySaved(false);
       setTestStatus('idle');
       setTestMessage('');
