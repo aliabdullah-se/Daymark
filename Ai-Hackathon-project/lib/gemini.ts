@@ -32,6 +32,7 @@ export async function fetchGeminiTakeaways(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'synthesize_takeaways',
+        // The caller's ranking determines which five stories reach the synthesis request.
         articles: articles.slice(0, 5),
         preferences,
         apiKey,
