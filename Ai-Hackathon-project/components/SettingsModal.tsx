@@ -128,6 +128,8 @@ export default function SettingsModal({
 
   const toggleTopic = (topic: NewsTopic) => {
     if (selectedTopics.includes(topic)) {
+      // Keep at least one desk selected. Removing the last selection would turn an empty
+      // filter into an all-topics feed.
       if (selectedTopics.length > 1) {
         const next = selectedTopics.filter((t) => t !== topic);
         setSelectedTopics(next);
