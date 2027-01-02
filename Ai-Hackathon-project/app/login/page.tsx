@@ -37,6 +37,8 @@ export default function LoginPage() {
       saveStoredUser(DEMO_JUDGE_USER);
       setCurrentUser(DEMO_JUDGE_USER);
 
+      // Entering the demo replaces the reader identity while carrying over the browser's
+      // existing topic choices.
       const currentPrefs = getStoredPreferences();
       saveStoredPreferences({
         ...currentPrefs,
