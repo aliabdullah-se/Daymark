@@ -170,6 +170,8 @@ export default function SettingsModal({
     saveGeminiApiKey('');
     setApiKey('');
     setKeySaved(true);
+    // Retire the test result along with the key so a cleared form cannot keep showing a
+    // successful verification.
     setTestStatus('idle');
     setTestMessage('');
     handleToast('Google Gemini API key removed');
