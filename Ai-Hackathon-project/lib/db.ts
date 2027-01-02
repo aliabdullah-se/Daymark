@@ -507,6 +507,8 @@ export function dbLogInteraction(interaction: Omit<DbInteraction, 'id'>): DbInte
     ...interaction,
     id: `act_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
   };
+  // Prepending keeps recent interactions first so the retention limit discards the oldest
+  // entries.
   db.interactions.unshift(fullInteraction);
   // This cap applies across readers. A busy account can displace older events belonging to
   // other users.
