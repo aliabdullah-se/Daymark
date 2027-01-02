@@ -519,6 +519,8 @@ export function dbLogInteraction(interaction: Omit<DbInteraction, 'id'>): DbInte
 
 export function dbGetUserInteractions(userId: string): DbInteraction[] {
   const db = readDb();
+  // An empty user ID selects the entire interaction history. Supply a specific ID for a
+  // single reader's timeline.
   return db.interactions.filter((i) => i.userId === userId || !userId);
 }
 
