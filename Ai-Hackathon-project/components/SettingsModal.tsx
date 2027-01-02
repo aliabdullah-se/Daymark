@@ -214,6 +214,8 @@ export default function SettingsModal({
   };
 
   const handleResetAppearance = () => {
+    // Reset the appearance provider independently of the reader's topic selections and saved
+    // key.
     resetSettings();
     setShowResetConfirm(false);
     onShowToast('Appearance settings restored to defaults');
