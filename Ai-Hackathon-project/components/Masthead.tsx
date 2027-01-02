@@ -103,6 +103,8 @@ export default function Masthead({
     year: 'numeric',
   });
 
+  // Prefer the active account's name when the stored reading preferences still describe a
+  // previous reader.
   const readerName = currentUser?.name || preferences.readerName || 'Reader';
 
   const headlineFontClass =
