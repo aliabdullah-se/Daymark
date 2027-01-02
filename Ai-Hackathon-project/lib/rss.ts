@@ -318,6 +318,8 @@ export async function fetchAllNews(selectedTopics?: NewsTopic[]): Promise<Articl
         // Dropping the query groups tracking variants but also merges stories distinguished
         // only by query parameters.
         const cleanUrl = article.url.split('?')[0].toLowerCase();
+        // A repeated headline can suppress an item from a different URL because both
+        // identifiers must be new.
         if (!seenUrls.has(cleanUrl) && !seenUrls.has(article.title.toLowerCase())) {
           seenUrls.add(cleanUrl);
           seenUrls.add(article.title.toLowerCase());
