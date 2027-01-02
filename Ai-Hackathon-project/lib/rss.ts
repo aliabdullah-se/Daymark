@@ -248,6 +248,8 @@ export function parseRssFeed(
 
   for (const item of rawItems) {
     const title = stripHtml(typeof item.title === 'string' ? item.title : item.title?.['#text'] || '');
+    // Prefer a publisher's summary when both a description and the full encoded article are
+    // available.
     const rawDesc = item.description || item.summary || item['content:encoded'] || '';
     const description = stripHtml(typeof rawDesc === 'string' ? rawDesc : rawDesc?.['#text'] || '');
 
