@@ -99,6 +99,8 @@ export default function SettingsModal({
   // Local state for editorial preferences
   const [readerName, setReaderName] = useState(preferences.readerName || 'Reader');
   const rawInitialTitle = preferences.newspaperTitle || 'DAYMARK';
+  // Match old paper names case-insensitively while leaving the original spelling of custom
+  // titles intact.
   const sanitizedInitialTitle =
     rawInitialTitle.toUpperCase().includes('BROADSIDE') ||
     rawInitialTitle.toUpperCase().includes('DISPATCH') ||
