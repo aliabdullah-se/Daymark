@@ -536,6 +536,8 @@ export function dbSaveSuggestedInterests(userId: string, suggestions: SuggestedI
     }
   }
 
+  // New recommendations occupy the first slots, leaving only the remaining capacity for older
+  // topics.
   db.suggestedInterests[key] = merged.slice(0, 10);
   writeDb(db);
 }
