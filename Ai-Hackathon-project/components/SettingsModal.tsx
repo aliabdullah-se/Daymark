@@ -64,6 +64,8 @@ export default function SettingsModal({
   const preferences = propPreferences || getStoredPreferences();
 
   const handleSavePref = (newPrefs: UserPreferences) => {
+    // Delegate persistence to the parent when available so a controlled page can update its
+    // own state with the saved preferences.
     if (onSavePreferences) {
       onSavePreferences(newPrefs);
     } else {
