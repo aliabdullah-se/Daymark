@@ -132,6 +132,8 @@ export default function Masthead({
   };
 
   const handleNavDiscover = () => {
+    // A supplied discovery handler takes over navigation, including any filter changes needed
+    // to reveal the section.
     if (onScrollToDiscover) {
       onScrollToDiscover();
     } else {
