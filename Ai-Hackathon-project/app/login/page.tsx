@@ -122,6 +122,8 @@ export default function LoginPage() {
             ? `Email verification required. Code sent to email (Code: ${data.devOtpCode}). Loading verification desk...`
             : `Email verification required. Code dispatched to ${cleanEmail}. Loading verification desk...`
         );
+        // Carry the original destination through the verification screen so the extra step
+        // preserves where the reader was headed.
         setTimeout(() => {
           window.location.href = `/verify-otp?email=${encodeURIComponent(cleanEmail)}&redirect=${encodeURIComponent(redirectParam || '/')}`;
         }, 1200);
