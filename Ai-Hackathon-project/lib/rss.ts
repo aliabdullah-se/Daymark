@@ -267,6 +267,8 @@ export function parseRssFeed(
     // Downstream article cards need a headline and a link to the source.
     if (!title || !link) continue;
 
+    // Undated items inherit the import time, so they can appear near the top of a
+    // chronological feed.
     const publishedAt = item.pubDate || item.published || item.updated || new Date().toISOString();
     const imageUrl = extractImage(item);
     const author = item['dc:creator'] || item.author?.name || undefined;
