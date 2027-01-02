@@ -55,6 +55,8 @@ export default function LoginPage() {
       document.cookie = `daymark_token=${btoa(JSON.stringify({ id: DEMO_JUDGE_USER.id, email: DEMO_JUDGE_USER.email, name: DEMO_JUDGE_USER.name }))}; path=/; max-age=604800; SameSite=Lax`;
       document.cookie = `daymark_otp_verified=true; path=/; max-age=604800; SameSite=Lax`;
 
+      // Avoid returning to this same login page when the supplied destination is exactly the
+      // login route.
       const targetUrl = redirectParam && redirectParam !== '/login' ? redirectParam : '/';
 
       setSuccessMsg('Session verified! Redirecting to Today\'s Broadsheet...');
